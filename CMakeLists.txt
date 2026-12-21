@@ -59,6 +59,7 @@ add_executable(main
         src/engine/debug/PlayerDebug.h
         src/gameplay/GameManager.cpp
         src/gameplay/GameManager.h
+        src/util/ImGuiHelper.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

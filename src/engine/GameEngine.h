@@ -7,16 +7,26 @@
 #include <SFML/Graphics.hpp>
 
 #include "RenderEngine.h"
+#include "../gameplay/GameManager.h"
 #include "../gameplay/Settings.h"
 #include "debug/DebugUI.h"
 
-inline constexpr unsigned int WINDOW_WIDTH = 1920 / 2;
-inline constexpr unsigned int WINDOW_HEIGHT = 1080 / 2;
+inline sf::Vector2u GetWindowSize() {
+    const auto desktop = sf::VideoMode::getDesktopMode().size;
+    unsigned int width = 1920;
+    unsigned int height = 1080;
+
+    for (unsigned int divisor = 1; width > desktop.x || height > desktop.y;divisor++) {
+        width = 1920 / divisor;
+        height = 1080 / divisor;
+    }
+
+    return {width, height};
+}
 
 class GameEngine {
 public:
     GameEngine();
-
     void run();
 
 private:
@@ -26,6 +36,7 @@ private:
 
     sf::RenderWindow window;
     Settings settings;
+    GameManager gameManager;
     RenderEngine renderer;
     DebugUI debugger;
 };

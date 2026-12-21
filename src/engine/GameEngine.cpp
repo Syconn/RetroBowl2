@@ -3,10 +3,13 @@
 //
 
 #include "GameEngine.h"
+
+#include <iostream>
+
 #include "imgui-SFML.h"
 
 GameEngine::GameEngine():
-    window(sf::VideoMode({WINDOW_WIDTH, WINDOW_HEIGHT}), "Retro Bowl 2", sf::Style::Close),
+    window(sf::VideoMode(GetWindowSize()), "Retro Bowl 2"),
     renderer(window, settings),
     debugger(settings)
 {
@@ -43,7 +46,7 @@ void GameEngine::processEvents() {
 }
 
 void GameEngine::tick(const float deltaTime) {
-    // player.tick(deltaTime);
+    debugger.tick(deltaTime);
 }
 
 void GameEngine::render() {
@@ -52,7 +55,7 @@ void GameEngine::render() {
     renderer.render();
 
     window.resetGLStates();
-    debugger.renderDebug();
+    debugger.render();
     ImGui::SFML::Render(window);
 
     window.display();
