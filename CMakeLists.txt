@@ -15,35 +15,25 @@ FetchContent_Declare(SFML
         EXCLUDE_FROM_ALL
         SYSTEM
 )
-
 FetchContent_MakeAvailable(SFML)
 
 # ---------------- nlohmann/json ----------------
-
 FetchContent_Declare(json
         URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
         DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
-
 FetchContent_MakeAvailable(json)
 
 # ---------------- Dear ImGui ----------------
-
 FetchContent_Declare(imgui
         GIT_REPOSITORY https://github.com/ocornut/imgui.git
         GIT_TAG v1.91.9b
         GIT_SHALLOW ON
 )
-
 FetchContent_MakeAvailable(imgui)
 
-# Tell ImGui-SFML where Dear ImGui's source files are
 set(IMGUI_DIR "${imgui_SOURCE_DIR}")
-
-# Use the SFML targets already provided by FetchContent
 set(IMGUI_SFML_FIND_SFML OFF)
-
-# Disable optional demo executable
 set(IMGUI_SFML_BUILD_EXAMPLES OFF)
 
 FetchContent_Declare(imgui-sfml
@@ -51,13 +41,17 @@ FetchContent_Declare(imgui-sfml
         GIT_TAG master
         GIT_SHALLOW ON
 )
-
 FetchContent_MakeAvailable(imgui-sfml)
 
 # ---------------- Game ----------------
-
 add_executable(main
         src/main.cpp
+        src/engine/GameEngine.cpp
+        src/engine/GameEngine.h
+        src/gameplay/Player.cpp
+        src/gameplay/Player.h
+        src/engine/RenderEngine.cpp
+        src/engine/RenderEngine.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)
@@ -70,4 +64,10 @@ target_link_libraries(main PRIVATE
 
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
         PROPERTY VS_STARTUP_PROJECT main
+)
+
+add_custom_command(TARGET main POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_SOURCE_DIR}/resources"
+        "$<TARGET_FILE_DIR:main>/resources"
 )
