@@ -7,8 +7,7 @@
 #include <imgui.h>
 #include <type_traits>
 
-template <typename T>
-bool EnumDropdown(const char* label, T& selected, const char* const items[], int itemCount) {
+template <typename T> bool EnumDropdown(const char *label, T &selected, const char *const items[], int itemCount) {
     static_assert(std::is_enum_v<T>, "T must be an enum");
 
     int current = static_cast<int>(selected);

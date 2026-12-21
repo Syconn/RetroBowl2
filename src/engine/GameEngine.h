@@ -6,17 +6,17 @@
 
 #include <SFML/Graphics.hpp>
 
-#include "RenderEngine.h"
 #include "../gameplay/GameManager.h"
 #include "../gameplay/Settings.h"
-#include "debug/DebugUI.h"
+#include "RenderEngine.h"
+#include "debug/DebugManager.h"
 
 inline sf::Vector2u GetWindowSize() {
     const auto desktop = sf::VideoMode::getDesktopMode().size;
     unsigned int width = 1920;
     unsigned int height = 1080;
 
-    for (unsigned int divisor = 1; width > desktop.x || height > desktop.y;divisor++) {
+    for (unsigned int divisor = 1; width > desktop.x || height > desktop.y; divisor++) {
         width = 1920 / divisor;
         height = 1080 / divisor;
     }
@@ -25,11 +25,11 @@ inline sf::Vector2u GetWindowSize() {
 }
 
 class GameEngine {
-public:
+  public:
     GameEngine();
     void run();
 
-private:
+  private:
     void processEvents();
     void tick(float deltaTime);
     void render();
@@ -38,5 +38,5 @@ private:
     Settings settings;
     GameManager gameManager;
     RenderEngine renderer;
-    DebugUI debugger;
+    DebugManager debugger;
 };

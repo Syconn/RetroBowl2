@@ -52,14 +52,16 @@ add_executable(main
         src/gameplay/Player.h
         src/engine/RenderEngine.cpp
         src/engine/RenderEngine.h
-        src/engine/debug/DebugUI.cpp
-        src/engine/debug/DebugUI.h
+        src/engine/debug/DebugManager.cpp
+        src/engine/debug/DebugManager.h
         src/gameplay/Settings.h
         src/engine/debug/PlayerDebug.cpp
         src/engine/debug/PlayerDebug.h
         src/gameplay/GameManager.cpp
         src/gameplay/GameManager.h
         src/util/ImGuiHelper.h
+        src/engine/debug/DebugInstance.h
+        src/engine/debug/DebugState.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

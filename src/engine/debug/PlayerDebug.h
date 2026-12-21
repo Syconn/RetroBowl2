@@ -4,15 +4,23 @@
 
 #pragma once
 #include "../../gameplay/Player.h"
+#include "DebugInstance.h"
+#include "DebugState.h"
 
-// 20 yds = 200px, Max: QB 5.7s, TE 5.4s, RB 5.1s, DB 5.1s,  
-class PlayerDebug
-{
-public:
-    PlayerDebug();
-    void playerSpeedTest();
-    void render();
-    void tick(float deltaTime);
-private:
+struct Settings;
+// 20 yds = 200px, Max: QB 5.7s, TE 5.4s, RB 5.1s, DB 5.1s,
+// player.setPosition({settings.view.xView, 150.f});
+class PlayerDebug: public DebugInstance {
+  public:
+    explicit PlayerDebug(DebugState &state, Settings &settings) : DebugInstance(state, settings) {}
+
+  private:
+    void render(sf::RenderTarget& target) override;
+    void tick(float deltaTime) override;
+    void start() override;
+    void end() override;
+    void speedTest();
+    void speedTestRender(sf::RenderTarget& target);
+    void speedTestTick(float deltaTime);
     Player player;
 };

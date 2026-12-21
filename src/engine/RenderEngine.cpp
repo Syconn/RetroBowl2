@@ -14,9 +14,6 @@ RenderEngine::RenderEngine(sf::RenderWindow& window, Settings& settings):
     gameView.setSize({VIEW_WIDTH, VIEW_HEIGHT});
     gameView.setCenter({settings.view.xView, Y_VIEW});
     window.setView(gameView);
-
-    // TODO Temp
-    player.setPosition({settings.view.xView, Y_VIEW});
 }
 
 void RenderEngine::updateCamera() {
@@ -30,5 +27,4 @@ void RenderEngine::render() {
     if (gameView.getCenter().x != settings.view.xView) updateCamera();
 
     window.draw(background);
-    player.render(window);
 }

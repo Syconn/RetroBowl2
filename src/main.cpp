@@ -1,7 +1,6 @@
 #include "engine/GameEngine.h"
 
-int main()
-{
-	GameEngine game;
-	game.run();
+int main() {
+    GameEngine game;
+    game.run();
 }
