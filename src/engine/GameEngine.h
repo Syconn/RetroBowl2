@@ -7,6 +7,8 @@
 #include <SFML/Graphics.hpp>
 
 #include "RenderEngine.h"
+#include "../gameplay/Settings.h"
+#include "debug/DebugUI.h"
 
 inline constexpr unsigned int WINDOW_WIDTH = 1920;
 inline constexpr unsigned int WINDOW_HEIGHT = 1080;
@@ -20,9 +22,10 @@ public:
 private:
     void processEvents();
     void tick(float deltaTime);
-    void render() const;
+    void render();
 
     sf::RenderWindow window;
+    Settings settings;
     RenderEngine renderer;
-    // Player player;
+    DebugUI debugger;
 };

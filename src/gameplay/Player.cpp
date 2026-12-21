@@ -7,8 +7,12 @@
 #include "SFML/Graphics/RenderTarget.hpp"
 
 Player::Player() {
-    visual.body.setSize({50.f, 120.f});
-    visual.body.setFillColor(sf::Color::Green);
+    visual.body.setSize({X_SIZE, Y_SIZE});
+    visual.body.setFillColor(sf::Color::Blue);
+}
+
+void Player::setPosition(sf::Vector2f position) {
+    visual.body.setPosition(position);
 }
 
 void Player::render(sf::RenderTarget& target) const {

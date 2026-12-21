@@ -5,31 +5,30 @@
 #include "RenderEngine.h"
 #include <algorithm>
 
-RenderEngine::RenderEngine(sf::RenderWindow& window):
+RenderEngine::RenderEngine(sf::RenderWindow& window, Settings& settings):
     window(window),
+    settings(settings),
     backgroundTexture("resources/assets/field.png"),
     background(backgroundTexture)
 {
     gameView.setSize({VIEW_WIDTH, VIEW_HEIGHT});
-    gameView.setCenter({650.f, 150.f});
+    gameView.setCenter({settings.view.xView, Y_VIEW});
+    window.setView(gameView);
+
+    // TODO Temp
+    player.setPosition({settings.view.xView, Y_VIEW});
+}
+
+void RenderEngine::updateCamera() {
+    sf::Vector2f view = {settings.view.xView, Y_VIEW};
+    view.x = std::clamp(view.x, settings.view.xViewMin, settings.view.xViewMax);
+    gameView.setCenter(view);
     window.setView(gameView);
 }
 
-void RenderEngine::moveCamera(float amount) {
-    auto center = gameView.getCenter();
-
-    center.x += amount;
-    center.x = std::clamp(center.x, 237.5f, 1062.5f);
-
-    gameView.setCenter(center);
-    window.setView(gameView);
-}
-
-void RenderEngine::render() const {
-    window.clear(sf::Color::Black);
+void RenderEngine::render() {
+    if (gameView.getCenter().x != settings.view.xView) updateCamera();
 
     window.draw(background);
     player.render(window);
-
-    window.display();
 }
