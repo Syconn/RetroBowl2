@@ -6,12 +6,13 @@
 
 #include "SFML/Graphics/RenderTarget.hpp"
 
-Player::Player() {
+Player::Player() : attributes()
+{
     visual.body.setSize({X_SIZE, Y_SIZE});
     visual.body.setFillColor(sf::Color::Blue);
 }
 
-void Player::setPosition(sf::Vector2f position) {
+void Player::setPosition(const sf::Vector2f position) {
     visual.body.setPosition(position);
 }
 

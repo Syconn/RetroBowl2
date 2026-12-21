@@ -10,8 +10,8 @@
 #include "../gameplay/Settings.h"
 #include "debug/DebugUI.h"
 
-inline constexpr unsigned int WINDOW_WIDTH = 1920;
-inline constexpr unsigned int WINDOW_HEIGHT = 1080;
+inline constexpr unsigned int WINDOW_WIDTH = 1920 / 2;
+inline constexpr unsigned int WINDOW_HEIGHT = 1080 / 2;
 
 class GameEngine {
 public:
