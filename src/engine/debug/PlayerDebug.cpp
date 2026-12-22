@@ -96,10 +96,14 @@ void PlayerDebug::movementTestTick(const float deltaTime) { // TODO Add Movement
     auto updatePosition = player.getPosition();
     updatePosition -= {player.getPlayerSpeed() * deltaTime, 0.f};
 
+    if (engine.getInputHandler().userJukeUp()) updatePosition.y -= PLAYER_JUKE;
+    if (engine.getInputHandler().userJukeDown()) updatePosition.y += PLAYER_JUKE;
+
     if (updatePosition.x < 139 || updatePosition.x > 1150 || updatePosition.y > 218 || updatePosition.y < 65) {
         engine.getManager().endTimer();
         return;
     }
+
     player.setPosition(updatePosition);
     engine.getSettings().view.xView = updatePosition.x;
 }

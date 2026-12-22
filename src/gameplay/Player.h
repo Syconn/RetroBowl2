@@ -7,6 +7,7 @@
 
 inline constexpr unsigned int X_SIZE = 11;
 inline constexpr unsigned int Y_SIZE = 18;
+inline constexpr float PLAYER_JUKE = 5.f;
 
 struct PlayerVisual {
     sf::RectangleShape body;
@@ -43,10 +44,10 @@ struct PlayerAttributes {
     float health;
 
     // 1-10
-    unsigned special = 1; // Throw Accuracy, Catching, Blocking, Tackling, etc
-    unsigned strength = 1;
-    unsigned speed = 1;
-    unsigned stamina = 1;
+    unsigned special = 5; // Throw Accuracy, Catching, Blocking, Tackling, etc
+    unsigned strength = 5;
+    unsigned speed = 5;
+    unsigned stamina = 5;
 
     Position position;
     GameAttributes gameAttributes;

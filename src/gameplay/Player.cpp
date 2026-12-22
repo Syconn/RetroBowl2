@@ -26,8 +26,14 @@ float Player::getPlayerSpeed() const {
     return getSpeed(getMaxSpeed(attributes.position), attributes.speed);
 }
 
-void Player::tick(float deltaTime) {
-    auto updatePosition = visual.body.getPosition();
+void Player::tick(const float deltaTime) {
+    auto updatePosition = getPosition();
+    updatePosition -= {getPlayerSpeed() * deltaTime, 0.f};
+
+    // if (engine.getInputHandler().userJukeUp()) updatePosition.y -= PLAYER_JUKE;
+    // if (engine.getInputHandler().userJukeDown()) updatePosition.y += PLAYER_JUKE;
+
     if (updatePosition.x < 139 || updatePosition.x > 1150 || updatePosition.y > 218 || updatePosition.y < 65) return;
-    visual.body.setPosition(updatePosition);
+    setPosition(updatePosition);
+    // engine.getSettings().view.xView = updatePosition.x;
 }
