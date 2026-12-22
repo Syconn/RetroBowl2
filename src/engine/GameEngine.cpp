@@ -5,7 +5,7 @@
 #include "GameEngine.h"
 #include "imgui-SFML.h"
 
-GameEngine::GameEngine() : window(sf::VideoMode(GetWindowSize()), "Retro Bowl 2"), renderer(window, settings), debugger(settings), gameManager(settings) {
+GameEngine::GameEngine(): window(sf::VideoMode(GetWindowSize()), "Retro Bowl 2"), renderer(window, settings), debugger(gameManager, settings), gameManager(settings) {
     window.setVerticalSyncEnabled(true);
 
     // TODO Move to Resource Manager
@@ -38,7 +38,8 @@ void GameEngine::processEvents() {
     }
 }
 
-void GameEngine::tick(const float deltaTime) const {
+void GameEngine::tick(const float deltaTime) {
+    gameManager.tick(deltaTime);
     debugger.tick(deltaTime);
 }
 

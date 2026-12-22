@@ -3,19 +3,22 @@
 //
 
 #pragma once
-#include "../../gameplay/Settings.h"
+#include "../../util/Settings.h"
 #include "DebugState.h"
+
+class DebugManager;
 
 class DebugInstance {
 public:
     virtual ~DebugInstance() = default;
-    explicit DebugInstance(DebugState& state, Settings& settings): state(state), settings(settings) {}
+    explicit DebugInstance(DebugManager& manager, DebugState& state, Settings& settings): manager(manager), state(state), settings(settings) {}
     virtual void renderMenu() = 0;
     virtual void renderComponents(sf::RenderTarget& target) = 0;
     virtual void tick(float deltaTime) = 0;
     virtual void start() = 0;
     virtual void end() = 0;
 protected:
-    DebugState &state;
-    Settings &settings;
+    DebugManager& manager;
+    DebugState& state;
+    Settings& settings;
 };

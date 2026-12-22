@@ -4,7 +4,6 @@
 
 #include "DebugManager.h"
 #include <imgui.h>
-
 #include "../../util/ImGuiHelper.h"
 
 void DebugManager::renderDebugMenu() {

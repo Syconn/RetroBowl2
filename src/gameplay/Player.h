@@ -15,11 +15,11 @@ struct PlayerVisual {
 enum class Position {
     QB,
     TE,
-    HB,
+    RB,
     WR,
-    DE,
     DL,
-    CB,
+    LB,
+    DB,
     K
 };
 
@@ -31,31 +31,73 @@ enum class MovementMode {
 
 struct GameAttributes {
     float gameStamina;
+    bool hasBall;
     MovementMode mode;
 };
 
-struct PlayerAttributes { // 1-10
+struct PlayerAttributes {
     std::string name;
     std::string state;
     std::string college;
     int age;
     float health;
 
-    int special; // Throw Accuracy, Catching, Blocking, Tackling, etc
-    int strength;
-    int speed;
-    int stamina;
+    // 1-10
+    unsigned special = 1; // Throw Accuracy, Catching, Blocking, Tackling, etc
+    unsigned strength = 1;
+    unsigned speed = 1;
+    unsigned stamina = 1;
 
     Position position;
     GameAttributes gameAttributes;
 };
 
+inline constexpr const char* POSITION_NAMES[] = {
+    "QB", "TE", "RB", "WR", "DL", "LB", "DB", "K"
+};
+
+constexpr float getMaxSpeed(const Position position) {
+    switch (position) {
+        case Position::K:
+        case Position::DL:
+        case Position::QB: return 37.0f;
+        case Position::LB:
+        case Position::TE: return 39.0f;
+        case Position::WR: return 45.0f;
+        case Position::RB:
+        case Position::DB: return 41.5f;
+    }
+
+    return 0.0f;
+}
+
+constexpr float getStarRating(const unsigned stat) {
+    const float value = 0.5f + static_cast<float>(stat - 1) / 9.0f * 4.5f;
+    return std::round(value * 2.0f) / 2.0f;
+}
+
+constexpr float getSpeed(const float maxSpeed, const unsigned starRating) {
+    const float minSpeed = maxSpeed / 2.0f;
+    const float scale = static_cast<float>(starRating - 1) / 9.0f;
+    return minSpeed + (maxSpeed - minSpeed) * scale;
+}
+
 class Player {
 public:
     Player();
     void setPosition(sf::Vector2f position);
+    sf::Vector2f getPosition() const;
     void render(sf::RenderTarget& target) const;
     void tick(float deltaTime);
+    float getPlayerSpeed();
+
+    std::string getPositionName() const {
+        return POSITION_NAMES[static_cast<int>(attributes.position)];
+    }
+
+    PlayerAttributes& getAttributes() {
+        return attributes;
+    }
 private:
     PlayerVisual visual;
     PlayerAttributes attributes;

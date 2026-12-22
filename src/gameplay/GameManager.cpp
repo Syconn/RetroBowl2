@@ -4,9 +4,7 @@
 
 #include "GameManager.h"
 
-#include <iostream>
-
-GameManager::GameManager(Settings &settings): hud(font), settings(settings) {
+GameManager::GameManager(Settings &settings): hud(font, *this), settings(settings) {
     if (!font.loadFromFile("resources/fonts/retro_font.fnt")) throw std::runtime_error("Failed to load bitmap fonts");
 }
 
@@ -26,4 +24,8 @@ void GameManager::tick(const float deltaTime) {
 void GameManager::render(sf::RenderWindow& window) {
     window.setView(window.getDefaultView());
     hud.render(window);
+}
+
+std::string GameManager::centerText() const {
+    return getTimerStr(time);
 }

@@ -3,7 +3,7 @@
 //
 
 #include "GameHUD.h"
-
+#include "../gameplay/GameManager.h"
 #include "SFML/Graphics/RectangleShape.hpp"
 
 void GameHUD::render(sf::RenderWindow& window) {
@@ -17,17 +17,16 @@ void GameHUD::render(sf::RenderWindow& window) {
 
     window.draw(bar);
 
-    // Example scoreboard data
     const std::string left; // Scoreboard
-    const std::string center = ; // Qtr + Time
+    const std::string center = manager.centerText(); // Qtr + Time
     const std::string right; // YDS + Down
     constexpr float scale = 2.f;
 
-    font.draw(window, left, {padding, 10.f}, scale);
+    font.draw(window, left, {padding, 12.5f}, scale);
 
     const sf::Vector2f centerSize = font.measure(center, scale);
-    font.draw(window, center, {(screenSize.x - centerSize.x) / 2.f, 10.f}, scale);
+    font.draw(window, center, {(screenSize.x - centerSize.x) / 2.f, 12.5f}, scale);
 
     const sf::Vector2f rightSize = font.measure(right, scale);
-    font.draw(window, right, {screenSize.x - rightSize.x - padding, 10.f}, scale);
+    font.draw(window, right, {screenSize.x - rightSize.x - padding, 12.5f}, scale);
 }

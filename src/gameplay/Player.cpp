@@ -3,7 +3,6 @@
 //
 
 #include "Player.h"
-
 #include "SFML/Graphics/RenderTarget.hpp"
 
 Player::Player() : attributes() {
@@ -15,10 +14,20 @@ void Player::setPosition(const sf::Vector2f position) {
     visual.body.setPosition(position);
 }
 
+sf::Vector2f Player::getPosition() const {
+    return visual.body.getPosition();
+}
+
 void Player::render(sf::RenderTarget &target) const {
     target.draw(visual.body);
 }
 
-void Player::tick(float deltaTime) {
+float Player::getPlayerSpeed() {
+    return getSpeed(getMaxSpeed(attributes.position), attributes.speed);
+}
 
+void Player::tick(float deltaTime) {
+    auto updatePosition = visual.body.getPosition();
+    if (updatePosition.x < 139 || updatePosition.x > 1150 || updatePosition.y > 218 || updatePosition.y < 65) return;
+    visual.body.setPosition(updatePosition);
 }

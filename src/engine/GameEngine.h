@@ -7,7 +7,7 @@
 #include <SFML/Graphics.hpp>
 
 #include "../gameplay/GameManager.h"
-#include "../gameplay/Settings.h"
+#include "../util/Settings.h"
 #include "RenderEngine.h"
 #include "debug/DebugManager.h"
 
@@ -31,7 +31,7 @@ class GameEngine {
 
   private:
     void processEvents();
-    void tick(float deltaTime) const;
+    void tick(float deltaTime);
     void render();
 
     sf::RenderWindow window;

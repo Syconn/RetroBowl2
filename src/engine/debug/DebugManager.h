@@ -3,18 +3,21 @@
 //
 
 #pragma once
-#include "../../gameplay/Settings.h"
+#include "../../gameplay/GameManager.h"
+#include "../../util/Settings.h"
 #include "DebugState.h"
 #include "PlayerDebug.h"
 
 class DebugManager {
   public:
-    explicit DebugManager(Settings &settings) : settings(settings) {
-        instances.emplace_back(std::make_unique<PlayerDebug>(debugState, settings));
+    explicit DebugManager(GameManager& gameManager, Settings &settings) : gameManager(gameManager), settings(settings) {
+        instances.emplace_back(std::make_unique<PlayerDebug>(*this, debugState, settings));
     }
     void renderDebugMenu();
     void renderDebugComponents(sf::RenderTarget& target) const;
     void tick(float deltaTime) const;
+
+    GameManager& gameManager;
 
   private:
     bool noDebug = false;

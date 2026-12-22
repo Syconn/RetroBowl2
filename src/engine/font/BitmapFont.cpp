@@ -50,11 +50,9 @@ bool BitmapFont::loadFromFile(const std::string &descriptorPath) {
     std::string line;
 
     while (std::getline(file, line)) {
-        if (line.rfind("common ", 0) == 0) {
-            lineHeight = getInt(line, "lineHeight", lineHeight);
-        } else if (line.rfind("page ", 0) == 0) {
-            atlasFilename = getString(line, "file");
-        } else if (line.rfind("char ", 0) == 0) {
+        if (line.rfind("common ", 0) == 0) lineHeight = getInt(line, "lineHeight", lineHeight);
+        else if (line.rfind("page ", 0) == 0) atlasFilename = getString(line, "file");
+        else if (line.rfind("char ", 0) == 0) {
             const auto id = static_cast<unsigned int>(getInt(line, "id"));
 
             Glyph glyph;

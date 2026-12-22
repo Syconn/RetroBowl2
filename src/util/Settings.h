@@ -12,5 +12,5 @@ struct GameView {
 
 struct Settings {
     GameView view;
-    bool showTimer = false;
+    float speed = 10.f;
 };

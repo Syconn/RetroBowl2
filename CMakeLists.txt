@@ -54,7 +54,7 @@ add_executable(main
         src/engine/RenderEngine.h
         src/engine/debug/DebugManager.cpp
         src/engine/debug/DebugManager.h
-        src/gameplay/Settings.h
+        src/util/Settings.h
         src/engine/debug/PlayerDebug.cpp
         src/engine/debug/PlayerDebug.h
         src/gameplay/GameManager.cpp

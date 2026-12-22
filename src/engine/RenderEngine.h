@@ -5,7 +5,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 
-#include "../gameplay/Settings.h"
+#include "../util/Settings.h"
 
 inline constexpr float VIEW_WIDTH = 475.f;
 inline constexpr float VIEW_HEIGHT = 230.f;

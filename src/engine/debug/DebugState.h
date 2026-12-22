@@ -7,9 +7,11 @@
 enum class DebugState {
     NONE,
     PLAYER_SPEED_TEST,
+    PLAYER_MOVEMENT_TEST
 };
 
 inline constexpr const char* DEBUG_STATE_NAMES[] = {
     "None",
-    "Player Speed Test"
+    "Player Speed Test",
+    "Player Movement Test"
 };

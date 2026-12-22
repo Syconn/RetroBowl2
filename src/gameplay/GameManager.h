@@ -6,15 +6,27 @@
 
 #include "../engine/font/BitmapFont.h"
 #include "../hud/GameHUD.h"
-#include "Settings.h"
+#include "../util/Settings.h"
+
+inline std::string getTimerStr(const float time) {
+    const int totalSeconds = static_cast<int>(time);
+    const int minutes = totalSeconds / 60;
+    const int seconds = totalSeconds % 60;
+    const int tenths = static_cast<int>(time * 10) % 10;
+
+    std::ostringstream clock;
+    clock << minutes << ":" << std::setw(2) << std::setfill('0') << seconds << "." << tenths;
+    return clock.str();
+}
 
 class GameManager {
   public:
-    explicit GameManager(Settings& settings);
+    explicit GameManager(Settings &settings);
     void startTimer();
     void endTimer();
     void tick(float deltaTime);
-    void render(sf::RenderWindow& window);
+    void render(sf::RenderWindow &window);
+    std::string centerText() const;
 
   private:
     int quarter = 1;
@@ -24,5 +36,5 @@ class GameManager {
 
     BitmapFont font;
     GameHUD hud;
-    Settings& settings;
+    Settings &settings;
 };

@@ -8,20 +8,23 @@
 #include "DebugState.h"
 
 struct Settings;
-// 20 yds = 200px, Max: QB 5.7s, TE 5.4s, RB 5.1s, DB 5.1s,
-// player.setPosition({settings.view.xView, 150.f});
-class PlayerDebug: public DebugInstance {
-  public:
-    explicit PlayerDebug(DebugState &state, Settings &settings) : DebugInstance(state, settings) {}
 
-  private:
+class PlayerDebug : public DebugInstance {
+  public:
+    explicit PlayerDebug(DebugManager &manager, DebugState &state, Settings &settings) : DebugInstance(manager, state, settings) {}
     void renderMenu() override;
-    void renderComponents(sf::RenderTarget& target) override;
+    void renderComponents(sf::RenderTarget &target) override;
     void tick(float deltaTime) override;
     void start() override;
     void end() override;
+
+  private:
     void speedTest();
-    void speedTestRender(sf::RenderTarget& target);
+    void speedTestRender(sf::RenderTarget &target) const;
     void speedTestTick(float deltaTime);
+    void movementTest();
+    void movementTestRender(sf::RenderTarget &target) const;
+    void movementTestTick(float deltaTime);
+    bool running = false;
     Player player;
 };

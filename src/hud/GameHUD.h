@@ -6,9 +6,10 @@
 #include "../engine/font/BitmapFont.h"
 #include "SFML/Graphics/RenderWindow.hpp"
 
+class GameManager;
 class GameHUD {
   public:
-    explicit GameHUD(BitmapFont& font) : font(font) {}
+    explicit GameHUD(BitmapFont& font, GameManager& manager) : font(font), manager(manager) {}
     void render(sf::RenderWindow &window);
 
   private:
@@ -16,4 +17,5 @@ class GameHUD {
     float padding = 12.f;
 
     BitmapFont& font;
+    GameManager& manager;
 };
