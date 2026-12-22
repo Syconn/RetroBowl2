@@ -15,7 +15,8 @@ class PlayerDebug: public DebugInstance {
     explicit PlayerDebug(DebugState &state, Settings &settings) : DebugInstance(state, settings) {}
 
   private:
-    void render(sf::RenderTarget& target) override;
+    void renderMenu() override;
+    void renderComponents(sf::RenderTarget& target) override;
     void tick(float deltaTime) override;
     void start() override;
     void end() override;

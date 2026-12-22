@@ -4,7 +4,11 @@
 
 #include "PlayerDebug.h"
 
-void PlayerDebug::render(sf::RenderTarget& target) {
+void PlayerDebug::renderMenu() {
+
+}
+
+void PlayerDebug::renderComponents(sf::RenderTarget& target) {
     switch (state) {
         case DebugState::PLAYER_SPEED_TEST:
             speedTestRender(target);

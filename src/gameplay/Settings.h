@@ -12,4 +12,5 @@ struct GameView {
 
 struct Settings {
     GameView view;
+    bool showTimer = false;
 };

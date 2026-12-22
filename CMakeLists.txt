@@ -62,6 +62,10 @@ add_executable(main
         src/util/ImGuiHelper.h
         src/engine/debug/DebugInstance.h
         src/engine/debug/DebugState.h
+        src/engine/font/BitmapFont.cpp
+        src/engine/font/BitmapFont.h
+        src/hud/GameHUD.cpp
+        src/hud/GameHUD.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

@@ -13,7 +13,7 @@ class DebugManager {
         instances.emplace_back(std::make_unique<PlayerDebug>(debugState, settings));
     }
     void renderDebugMenu();
-    void renderDebugComponents(sf::RenderTarget& target);
+    void renderDebugComponents(sf::RenderTarget& target) const;
     void tick(float deltaTime) const;
 
   private:

@@ -15,14 +15,17 @@ void DebugManager::renderDebugMenu() {
     ImGui::SliderFloat("Camera X", &settings.view.xView, settings.view.xViewMin, settings.view.xViewMax);
     if (EnumDropdown("Debug State", debugState, DEBUG_STATE_NAMES, IM_ARRAYSIZE(DEBUG_STATE_NAMES))) for (const auto & instance : instances) instance->start();
 
+    for (const auto & instance : instances) instance->renderMenu();
+
     ImGui::End();
 }
 
-void DebugManager::renderDebugComponents(sf::RenderTarget &target) {
+void DebugManager::renderDebugComponents(sf::RenderTarget &target) const {
     if (noDebug) return;
-    for (const auto & instance : instances) instance->render(target);
+    for (const auto & instance : instances) instance->renderComponents(target);
 }
 
 void DebugManager::tick(const float deltaTime) const {
+    if (noDebug) return;
     for (const auto & instance : instances) instance->tick(deltaTime);
 }

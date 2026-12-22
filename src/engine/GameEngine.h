@@ -31,12 +31,12 @@ class GameEngine {
 
   private:
     void processEvents();
-    void tick(float deltaTime);
+    void tick(float deltaTime) const;
     void render();
 
     sf::RenderWindow window;
     Settings settings;
-    GameManager gameManager;
     RenderEngine renderer;
     DebugManager debugger;
+    GameManager gameManager;
 };

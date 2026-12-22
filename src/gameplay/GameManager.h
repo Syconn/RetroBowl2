@@ -2,20 +2,27 @@
 // Created by Aidan on 12/21/2026.
 //
 
-#ifndef RETROBOWL2_GAMEMANAGER_H
-#define RETROBOWL2_GAMEMANAGER_H
-#include "SFML/Graphics/RenderWindow.hpp"
+#pragma once
+
+#include "../engine/font/BitmapFont.h"
+#include "../hud/GameHUD.h"
+#include "Settings.h"
 
 class GameManager {
   public:
+    explicit GameManager(Settings& settings);
     void startTimer();
     void endTimer();
-    void displayTimer(sf::RenderTarget &window);
+    void tick(float deltaTime);
+    void render(sf::RenderWindow& window);
 
   private:
     int quarter = 1;
     int gameClock = 2;
-    float time = 0;
-};
+    float time = 0.f;
+    bool timerRunning = false;
 
-#endif // RETROBOWL2_GAMEMANAGER_H
+    BitmapFont font;
+    GameHUD hud;
+    Settings& settings;
+};

@@ -5,7 +5,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 
-#include "../gameplay/Player.h"
 #include "../gameplay/Settings.h"
 
 inline constexpr float VIEW_WIDTH = 475.f;
@@ -21,8 +20,10 @@ class RenderEngine {
   private:
     sf::View gameView;
     sf::RenderWindow &window;
+
     Settings &settings;
 
+    //TODO TEMP
     sf::Texture backgroundTexture;
     sf::Sprite background;
 };
