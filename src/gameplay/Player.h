@@ -89,7 +89,7 @@ public:
     sf::Vector2f getPosition() const;
     void render(sf::RenderTarget& target) const;
     void tick(float deltaTime);
-    float getPlayerSpeed();
+    float getPlayerSpeed() const;
 
     std::string getPositionName() const {
         return POSITION_NAMES[static_cast<int>(attributes.position)];

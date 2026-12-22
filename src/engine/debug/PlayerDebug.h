@@ -5,13 +5,12 @@
 #pragma once
 #include "../../gameplay/Player.h"
 #include "DebugInstance.h"
-#include "DebugState.h"
 
 struct Settings;
 
 class PlayerDebug : public DebugInstance {
   public:
-    explicit PlayerDebug(DebugManager &manager, DebugState &state, Settings &settings) : DebugInstance(manager, state, settings) {}
+    explicit PlayerDebug(DebugManager &manager, GameEngine &engine) : DebugInstance(manager, engine) {}
     void renderMenu() override;
     void renderComponents(sf::RenderTarget &target) override;
     void tick(float deltaTime) override;

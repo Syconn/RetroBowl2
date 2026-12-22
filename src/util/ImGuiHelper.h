@@ -19,6 +19,26 @@ template <typename T> bool EnumDropdown(const char *label, T &selected, const ch
     return false;
 }
 
+inline void KeybindButton(const char* label, sf::Keyboard::Scancode& key) {
+    static sf::Keyboard::Scancode* waitingForKey = nullptr;
+
+    ImGui::Text("%s", label);
+    ImGui::SameLine();
+
+    if (waitingForKey == &key) ImGui::Button("Press a key...");
+    else if (ImGui::Button(sf::Keyboard::getDescription(key).toAnsiString().c_str())) waitingForKey = &key;
+
+    if (waitingForKey == &key) {
+        for (int i = 0; i < sf::Keyboard::ScancodeCount; i++) {
+            if (const auto currentKey = static_cast<sf::Keyboard::Scancode>(i); sf::Keyboard::isKeyPressed(currentKey)) {
+                key = currentKey;
+                waitingForKey = nullptr;
+                break;
+            }
+        }
+    }
+}
+
 inline bool StarRating(const char* label, unsigned& rating) {
     bool changed = false;
 

@@ -66,6 +66,8 @@ add_executable(main
         src/engine/font/BitmapFont.h
         src/hud/GameHUD.cpp
         src/hud/GameHUD.h
+        src/engine/InputHandler.cpp
+        src/engine/InputHandler.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

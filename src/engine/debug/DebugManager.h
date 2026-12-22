@@ -3,25 +3,24 @@
 //
 
 #pragma once
-#include "../../gameplay/GameManager.h"
-#include "../../util/Settings.h"
 #include "DebugState.h"
 #include "PlayerDebug.h"
 
+class GameEngine;
+
 class DebugManager {
   public:
-    explicit DebugManager(GameManager& gameManager, Settings &settings) : gameManager(gameManager), settings(settings) {
-        instances.emplace_back(std::make_unique<PlayerDebug>(*this, debugState, settings));
+    explicit DebugManager(GameEngine& engine) : engine(engine) {
+        instances.emplace_back(std::make_unique<PlayerDebug>(*this, engine));
     }
+    DebugState& currentState();
     void renderDebugMenu();
     void renderDebugComponents(sf::RenderTarget& target) const;
     void tick(float deltaTime) const;
 
-    GameManager& gameManager;
-
   private:
     bool noDebug = false;
-    Settings &settings;
+    GameEngine& engine;
     DebugState debugState = DebugState::NONE;
     std::vector<std::unique_ptr<DebugInstance>> instances;
 };

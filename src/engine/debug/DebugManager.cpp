@@ -5,13 +5,18 @@
 #include "DebugManager.h"
 #include <imgui.h>
 #include "../../util/ImGuiHelper.h"
+#include "../GameEngine.h"
+
+DebugState &DebugManager::currentState() {
+    return debugState;
+}
 
 void DebugManager::renderDebugMenu() {
     if (noDebug) return;
 
     ImGui::Begin("Debug Options");
 
-    ImGui::SliderFloat("Camera X", &settings.view.xView, settings.view.xViewMin, settings.view.xViewMax);
+    ImGui::SliderFloat("Camera X", &engine.getSettings().view.xView, engine.getSettings().view.xViewMin, engine.getSettings().view.xViewMax);
     if (EnumDropdown("Debug State", debugState, DEBUG_STATE_NAMES, IM_ARRAYSIZE(DEBUG_STATE_NAMES))) for (const auto & instance : instances) instance->start();
 
     for (const auto & instance : instances) instance->renderMenu();

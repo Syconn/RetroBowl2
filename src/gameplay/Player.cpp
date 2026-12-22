@@ -22,7 +22,7 @@ void Player::render(sf::RenderTarget &target) const {
     target.draw(visual.body);
 }
 
-float Player::getPlayerSpeed() {
+float Player::getPlayerSpeed() const {
     return getSpeed(getMaxSpeed(attributes.position), attributes.speed);
 }
 

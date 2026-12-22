@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include "InputHandler.h"
+
 #include <SFML/Graphics.hpp>
 
 #include "../gameplay/GameManager.h"
@@ -28,6 +30,9 @@ class GameEngine {
   public:
     GameEngine();
     void run();
+    GameManager& getManager();
+    InputHandler& getInputHandler();
+    Settings& getSettings();
 
   private:
     void processEvents();
@@ -39,4 +44,5 @@ class GameEngine {
     RenderEngine renderer;
     DebugManager debugger;
     GameManager gameManager;
+    InputHandler inputHandler;
 };
