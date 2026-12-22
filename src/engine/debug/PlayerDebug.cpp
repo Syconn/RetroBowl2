@@ -90,7 +90,7 @@ void PlayerDebug::movementTestRender(sf::RenderTarget &target) const {
     player.render(target);
 }
 
-void PlayerDebug::movementTestTick(const float deltaTime) { // TODO Add Movement Controls
+void PlayerDebug::movementTestTick(const float deltaTime) {
     if (!running) return;
 
     auto updatePosition = player.getPosition();

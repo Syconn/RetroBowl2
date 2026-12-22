@@ -14,20 +14,11 @@ struct PlayerVisual {
 };
 
 enum class Position {
-    QB,
-    TE,
-    RB,
-    WR,
-    DL,
-    LB,
-    DB,
-    K
+    QB, TE, RB, WR, DL, LB, DB, K
 };
 
 enum class MovementMode {
-    OFFENSE,
-    DEFENSE,
-    SPECIAL_TEAMS
+    OFFENSE, DEFENSE, SPECIAL_TEAMS
 };
 
 struct GameAttributes {
@@ -44,8 +35,8 @@ struct PlayerAttributes {
     float health;
 
     // 1-10
-    unsigned special = 5; // Throw Accuracy, Catching, Blocking, Tackling, etc
-    unsigned strength = 5;
+    unsigned special = 5; // Throw Accuracy (View of Dist between X->Y), Catching, Blocking, Tackling, etc
+    unsigned strength = 5; // Max Throw Distance
     unsigned speed = 5;
     unsigned stamina = 5;
 
