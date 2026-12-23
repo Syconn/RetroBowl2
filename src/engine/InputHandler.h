@@ -10,22 +10,29 @@
 struct KeyBindings {
     sf::Keyboard::Scancode jukeUp = sf::Keyboard::Scancode::Up;
     sf::Keyboard::Scancode jukeDown = sf::Keyboard::Scancode::Down;
-    sf::Mouse::Button snapOrThrow = sf::Mouse::Button::Left;
 
     bool jukeUpClicked = false;
     bool jukeDownClicked = false;
-    bool snapOrThrowClicked = false;
+};
+
+struct MouseHandler {
+    sf::Mouse::Button snapOrThrow = sf::Mouse::Button::Left;
+    sf::Vector2i mouseStart;
+
 };
 
 class InputHandler {
 public:
     explicit InputHandler(sf::RenderWindow& window): window(window) {};
     void handleEvents(const sf::Event& event);
-    bool userJukeUp();
-    bool userJukeDown();
+    bool userJukedUp();
+    bool userJukedDown();
+    bool throwDown() const;
     KeyBindings& getBindings();
+    sf::Vector2i dragDistance();
 
 private:
     sf::RenderWindow& window;
     KeyBindings bindings;
+    MouseHandler mouse_handler;
 };

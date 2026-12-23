@@ -11,7 +11,7 @@ void PlayerDebug::renderMenu() {
     switch (manager.currentState()) {
         case DebugState::PLAYER_SPEED_TEST:
             if (ImGui::Button("Start Test")) speedTest();
-            ImGui::InputFloat("Speed", &engine.getSettings().speed, 0.5f, 5.f, "%.1f");
+            ImGui::InputFloat("Speed", &engine.getSettings().debug.speed, 0.5f, 5.f, "%.1f");
             break;
         case DebugState::PLAYER_MOVEMENT_TEST:
             if (ImGui::Button("Start Test")) movementTest();
@@ -49,9 +49,7 @@ void PlayerDebug::tick(const float deltaTime) {
 }
 
 void PlayerDebug::start() {
-    switch (manager.currentState()) {
-        default: break;
-    }
+
 }
 
 void PlayerDebug::end() {
@@ -76,7 +74,7 @@ void PlayerDebug::speedTestRender(sf::RenderTarget& target) const {
 
 void PlayerDebug::speedTestTick(const float deltaTime) { // Lol its 211 / time
     if (const auto pos = player.getPosition(); pos.x <= 650.f - 200.f - 11.f) engine.getManager().endTimer();
-    else player.setPosition({pos.x - engine.getSettings().speed * deltaTime, pos.y});
+    else player.setPosition({pos.x - engine.getSettings().debug.speed * deltaTime, pos.y});
 }
 
 void PlayerDebug::movementTest() {
@@ -96,8 +94,8 @@ void PlayerDebug::movementTestTick(const float deltaTime) {
     auto updatePosition = player.getPosition();
     updatePosition -= {player.getPlayerSpeed() * deltaTime, 0.f};
 
-    if (engine.getInputHandler().userJukeUp()) updatePosition.y -= PLAYER_JUKE;
-    if (engine.getInputHandler().userJukeDown()) updatePosition.y += PLAYER_JUKE;
+    if (engine.getInputHandler().userJukedUp()) updatePosition.y -= PLAYER_JUKE;
+    if (engine.getInputHandler().userJukedDown()) updatePosition.y += PLAYER_JUKE;
 
     if (updatePosition.x < 139 || updatePosition.x > 1150 || updatePosition.y > 218 || updatePosition.y < 65) {
         engine.getManager().endTimer();

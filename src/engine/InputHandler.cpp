@@ -8,7 +8,7 @@ void InputHandler::handleEvents(const sf::Event& event) {
 
 }
 
-bool InputHandler::userJukeUp() {
+bool InputHandler::userJukedUp() {
     if (!window.hasFocus()) return false;
 
     if (bindings.jukeUpClicked) {
@@ -23,7 +23,7 @@ bool InputHandler::userJukeUp() {
     return false;
 }
 
-bool InputHandler::userJukeDown() {
+bool InputHandler::userJukedDown() {
     if (!window.hasFocus()) return false;
 
     if (bindings.jukeDownClicked) {
@@ -36,6 +36,15 @@ bool InputHandler::userJukeDown() {
         return true;
     }
     return false;
+}
+
+bool InputHandler::throwDown() const {
+    return sf::Mouse::isButtonPressed(mouse_handler.snapOrThrow);
+}
+
+sf::Vector2i InputHandler::dragDistance() {
+    // if ()
+    return sf::Mouse::getPosition() - mouse_handler.mouseStart;
 }
 
 KeyBindings &InputHandler::getBindings() {

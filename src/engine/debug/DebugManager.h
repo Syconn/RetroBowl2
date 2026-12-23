@@ -5,6 +5,7 @@
 #pragma once
 #include "DebugState.h"
 #include "PlayerDebug.h"
+#include "QuaterbackDebug.h"
 
 class GameEngine;
 
@@ -12,6 +13,7 @@ class DebugManager {
   public:
     explicit DebugManager(GameEngine& engine) : engine(engine) {
         instances.emplace_back(std::make_unique<PlayerDebug>(*this, engine));
+        instances.emplace_back(std::make_unique<QuaterbackDebug>(*this, engine));
     }
     DebugState& currentState();
     void renderDebugMenu();

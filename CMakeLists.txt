@@ -68,6 +68,8 @@ add_executable(main
         src/hud/GameHUD.h
         src/engine/InputHandler.cpp
         src/engine/InputHandler.h
+        src/engine/debug/QuaterbackDebug.cpp
+        src/engine/debug/QuaterbackDebug.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

@@ -10,7 +10,11 @@ struct GameView {
     float xViewMin = 265.f;
 };
 
+struct DebugSettings {
+    float speed = 10.f;
+};
+
 struct Settings {
     GameView view;
-    float speed = 10.f;
+    DebugSettings debug;
 };
