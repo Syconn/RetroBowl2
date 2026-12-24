@@ -3,7 +3,7 @@
 //
 
 #pragma once
-#include "../../gameplay/Player.h"
+#include "../../gameplay/entities/Player.h"
 #include "DebugInstance.h"
 
 struct Settings;

@@ -48,8 +48,8 @@ add_executable(main
         src/main.cpp
         src/engine/GameEngine.cpp
         src/engine/GameEngine.h
-        src/gameplay/Player.cpp
-        src/gameplay/Player.h
+        src/gameplay/entities/Player.cpp
+        src/gameplay/entities/Player.h
         src/engine/RenderEngine.cpp
         src/engine/RenderEngine.h
         src/engine/debug/DebugManager.cpp

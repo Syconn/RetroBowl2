@@ -16,6 +16,7 @@ class RenderEngine {
     explicit RenderEngine(sf::RenderWindow &window, Settings &settings);
     void updateCamera();
     void render();
+    sf::Vector2f mapPixelToWorld(sf::Vector2i pixel) const;
 
   private:
     sf::View gameView;

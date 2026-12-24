@@ -5,7 +5,7 @@
 #include "GameEngine.h"
 #include "imgui-SFML.h"
 
-GameEngine::GameEngine(): window(sf::VideoMode(GetWindowSize()), "Retro Bowl 2"), renderer(window, settings), debugger(*this), gameManager(settings), inputHandler(window) {
+GameEngine::GameEngine(): window(sf::VideoMode(GetWindowSize()), "Retro Bowl 2"), renderer(window, settings), debugger(*this), gameManager(settings), inputHandler(*this, window) {
     window.setVerticalSyncEnabled(true);
 
     // TODO Move to Resource Manager
@@ -67,4 +67,8 @@ InputHandler &GameEngine::getInputHandler() {
 
 Settings &GameEngine::getSettings() {
     return settings;
+}
+
+RenderEngine &GameEngine::getRenderer() {
+    return renderer;
 }

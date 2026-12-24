@@ -4,14 +4,19 @@
 
 #include "InputHandler.h"
 
-void InputHandler::handleEvents(const sf::Event& event) {
-    if (const auto* mouseButtonPressed = event.getIf<sf::Event::MouseButtonPressed>()) {
-        if (!mouse_handler.mouseDown && mouseButtonPressed->button == mouse_handler.snapOrThrow) {
+#include "GameEngine.h"
+
+void InputHandler::handleEvents(const sf::Event &event) {
+    if (const auto *mouseButtonPressed = event.getIf<sf::Event::MouseButtonPressed>()) {
+        if (mouseButtonPressed->button == mouse_handler.snapOrThrow && !mouse_handler.mouseDown) {
             mouse_handler.mouseDown = true;
-            mouse_handler.mouseStart = sf::Mouse::getPosition();
+            mouse_handler.mouseStart = mouseButtonPressed->position;
+            mouse_handler.mouseCurrent = mouseButtonPressed->position;
         }
-    } else if (const auto* mouseButtonReleased = event.getIf<sf::Event::MouseButtonReleased>()) {
+    } else if (const auto *mouseButtonReleased = event.getIf<sf::Event::MouseButtonReleased>()) {
         if (mouseButtonReleased->button == mouse_handler.snapOrThrow) mouse_handler.mouseDown = false;
+    } else if (const auto *mouseMoved = event.getIf<sf::Event::MouseMoved>()) {
+        mouse_handler.mouseCurrent = mouseMoved->position;
     }
 }
 
@@ -45,9 +50,12 @@ bool InputHandler::userJukedDown() {
     return false;
 }
 
-sf::Vector2i InputHandler::dragDistance() {
-    if (!mouse_handler.mouseDown) return {0, 0};
-    return mouse_handler.mouseStart - sf::Mouse::getPosition();
+sf::Vector2f InputHandler::dragDistance() const {
+    if (!mouse_handler.mouseDown) return {0.f, 0.f};
+
+    const auto start = engine.getRenderer().mapPixelToWorld(mouse_handler.mouseStart);
+    const auto current = engine.getRenderer().mapPixelToWorld(mouse_handler.mouseCurrent);
+    return current - start;
 }
 
 KeyBindings &InputHandler::getBindings() {

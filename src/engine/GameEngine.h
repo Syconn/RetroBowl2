@@ -33,6 +33,7 @@ class GameEngine {
     GameManager& getManager();
     InputHandler& getInputHandler();
     Settings& getSettings();
+    RenderEngine& getRenderer();
 
   private:
     void processEvents();

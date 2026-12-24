@@ -11,16 +11,16 @@
 void QuaterbackDebug::renderMenu() {
     switch (manager.currentState()) {
         case DebugState::THROWING_TEST:
-            if (ImGui::Button("Start Test")) throwTest();
+            ImGui::InputFloat("Throw Drag Scalar", &engine.getSettings().throwScalar, 0.5f, 1.f, "%.1f");
             break;
         default: break;
     }
 }
 
-void QuaterbackDebug::renderComponents(sf::RenderTarget &target) {
+void QuaterbackDebug::renderComponents(sf::RenderTarget &renderTarget) {
     switch (manager.currentState()) {
         case DebugState::THROWING_TEST:
-            throwTestRender(target);
+            throwTestRender(renderTarget);
             break;
         default: break;
     }
@@ -51,16 +51,19 @@ void QuaterbackDebug::end() {
 }
 
 void QuaterbackDebug::throwTest() {
-    player.setPosition({650.f, 150.f});
+    constexpr sf::Vector2f initialPos = {650.f, 150.f};
+    player.setPosition(initialPos);
+    target.setPosition(initialPos);
     engine.getSettings().view.xView = 650.f;
 }
 
-void QuaterbackDebug::throwTestRender(sf::RenderTarget &target) const {
-    player.render(target);
+void QuaterbackDebug::throwTestRender(sf::RenderTarget &renderTarget) const {
+    player.render(renderTarget);
+    if (engine.getInputHandler().dragDistance() != sf::Vector2f{}) renderTarget.draw(target);
 }
 
 void QuaterbackDebug::throwTestTick(float deltaTime) {
-    if (const auto dragDist = engine.getInputHandler().dragDistance(); dragDist != sf::Vector2i{}) {
-        engine.getManager().setDebugText(std::to_string(dragDist.x) + "X " + std::to_string(dragDist.y) + "Y");
+    if (const auto dragDist = engine.getInputHandler().dragDistance(); dragDist != sf::Vector2f{}) {
+        target.setPosition(player.getPosition() - dragDist * engine.getSettings().throwScalar);
     }
 }

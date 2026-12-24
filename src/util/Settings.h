@@ -15,6 +15,7 @@ struct DebugSettings {
 };
 
 struct Settings {
+    float throwScalar = 2.f; // Configurable
     GameView view;
     DebugSettings debug;
 };

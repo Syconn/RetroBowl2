@@ -9,6 +9,7 @@
 RenderEngine::RenderEngine(sf::RenderWindow &window, Settings &settings) : window(window), settings(settings), backgroundTexture("resources/assets/field.png"), background(backgroundTexture) {
     gameView.setSize({VIEW_WIDTH, VIEW_HEIGHT});
     gameView.setCenter({settings.view.xView, Y_VIEW});
+    window.setView(gameView);
 }
 
 void RenderEngine::updateCamera() {
@@ -21,4 +22,8 @@ void RenderEngine::render() {
     if (gameView.getCenter().x != settings.view.xView) updateCamera();
     window.setView(gameView);
     window.draw(background);
+}
+
+sf::Vector2f RenderEngine::mapPixelToWorld(const sf::Vector2i pixel) const {
+    return window.mapPixelToCoords(pixel, gameView);
 }
