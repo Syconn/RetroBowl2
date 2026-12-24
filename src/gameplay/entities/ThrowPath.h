@@ -7,12 +7,21 @@
 #include "SFML/Graphics/CircleShape.hpp"
 
 #include <memory>
+#include <random>
 
-inline constexpr unsigned SPACING = 2;
+struct PathDot {
+    std::unique_ptr<sf::CircleShape> shape;
+    float phase = 0.f;
+    float speed = 1.f;
+    float minRadius = 0.5f;
+    float maxRadius = 1.f;
+};
+
+inline constexpr unsigned SPACING = 1;
 
 class ThrowPath : public Entity {
 public:
-    ThrowPath() {
+    ThrowPath(): gen(rd()) {
         target.setRadius(1.f);
         target.setFillColor(sf::Color::White);
     }
@@ -24,7 +33,10 @@ public:
 private:
     sf::Vector2f startPoint;
     sf::Vector2f endPoint;
-    bool bullet;
+    bool bullet{};
     sf::CircleShape target;
-    std::vector<std::unique_ptr<sf::CircleShape>> pathCircles;
+    std::vector<PathDot> pathCircles;
+    std::random_device rd;
+    std::mt19937 gen;
+    std::uniform_real_distribution<float> dist{1.f, 1.5f};
 };

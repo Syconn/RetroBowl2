@@ -72,4 +72,5 @@ void QuaterbackDebug::throwTestTick(const float deltaTime) {
     }
 
     if (!football.tickMoving(deltaTime)) engine.getManager().endTimer();
+    throwPath.tick(deltaTime);
 }

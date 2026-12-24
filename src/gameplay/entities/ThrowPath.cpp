@@ -3,24 +3,31 @@
 //
 
 #include "ThrowPath.h"
-
 #include "Football.h"
 
 void ThrowPath::render(sf::RenderTarget &renderTarget) const {
     renderTarget.draw(target);
 
-    for (const auto & circle : pathCircles) renderTarget.draw(*circle);
+    for (const auto& dot : pathCircles) renderTarget.draw(*dot.shape);
 }
 
-void ThrowPath::tick(float deltaTime) {
+void ThrowPath::tick(const float deltaTime) {
+    for (auto& [shape, phase, speed, minRadius, maxRadius] : pathCircles) {
+        phase += deltaTime * speed;
 
+        const float breathing = (std::sin(phase) + 1.f) / 2.f;
+        const float radius = minRadius + (maxRadius - minRadius) * breathing;
+
+        shape->setRadius(radius);
+        shape->setOrigin({radius, radius});
+    }
 }
 
 void ThrowPath::setup(const sf::Vector2f start, const sf::Vector2f end, const bool isBullet) {
     if (startPoint == start && endPoint == end && bullet == isBullet) return;
 
     pathCircles.clear();
-    target.setPosition(end);
+    bullet = isBullet;
     startPoint = start;
     endPoint = end;
 
@@ -33,7 +40,7 @@ void ThrowPath::setup(const sf::Vector2f start, const sf::Vector2f end, const bo
     for (int i = 0; i <= dotCount; i++) {
         const float progress = static_cast<float>(i) / static_cast<float>(dotCount);
         const float arc = 4.f * arcHeight * progress * (1.f - progress);
-        const sf::Vector2f position = (start + direction * progress) + sf::Vector2f{0.f, -arc};
+        const sf::Vector2f position = start + direction * progress + sf::Vector2f{0.f, -arc};
 
         sf::CircleShape shape{1.f};
         shape.setFillColor(sf::Color::White);
@@ -42,6 +49,12 @@ void ThrowPath::setup(const sf::Vector2f start, const sf::Vector2f end, const bo
         shape.setOutlineColor(sf::Color::Black);
         shape.setPosition(position);
 
-        pathCircles.emplace_back(std::make_unique<sf::CircleShape>(shape));
+        PathDot dot;
+        dot.shape = std::make_unique<sf::CircleShape>(shape);
+        dot.phase = dist(gen);
+        dot.speed = std::uniform_real_distribution(1.f, 2.f)(gen);
+        pathCircles.emplace_back(std::move(dot));
     }
+
+    target.setPosition(end);
 }
