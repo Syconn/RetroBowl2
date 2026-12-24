@@ -7,9 +7,7 @@
 
 #include "../util/Settings.h"
 
-inline constexpr float VIEW_WIDTH = 475.f;
-inline constexpr float VIEW_HEIGHT = 230.f;
-inline constexpr float Y_VIEW = 150.f;
+inline constexpr float VIEW_WIDTH = 475.f, VIEW_HEIGHT = 230.f, Y_VIEW = 150.f;
 
 class RenderEngine {
   public:

@@ -7,6 +7,8 @@
 #include "SFML/Window/Keyboard.hpp"
 #include "SFML/Window/Mouse.hpp"
 
+#include <functional>
+
 class GameEngine;
 struct KeyBindings {
     sf::Keyboard::Scancode jukeUp = sf::Keyboard::Scancode::Up;
@@ -21,6 +23,7 @@ struct MouseHandler {
     sf::Vector2i mouseStart;
     sf::Vector2i mouseCurrent;
     bool mouseDown = false;
+    std::function<void(sf::Vector2f)> releaseCallback;
 };
 
 class InputHandler {
@@ -29,6 +32,7 @@ public:
     void handleEvents(const sf::Event& event);
     bool userJukedUp();
     bool userJukedDown();
+    void registerReleaseCallback(std::function<void(sf::Vector2f)> callback);
     KeyBindings& getBindings();
     [[nodiscard]] sf::Vector2f dragDistance() const;
 

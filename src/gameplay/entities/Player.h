@@ -3,6 +3,7 @@
 //
 
 #pragma once
+#include "Entity.h"
 #include "SFML/Graphics.hpp"
 
 inline constexpr unsigned int X_SIZE = 11;
@@ -74,13 +75,13 @@ constexpr float getSpeed(const float maxSpeed, const unsigned starRating) {
     return minSpeed + (maxSpeed - minSpeed) * scale;
 }
 
-class Player {
+class Player : public Entity {
 public:
     Player();
-    void setPosition(sf::Vector2f position);
-    sf::Vector2f getPosition() const;
-    void render(sf::RenderTarget& target) const;
-    void tick(float deltaTime);
+    void setPosition(sf::Vector2f position) override;
+    sf::Vector2f getPosition() const override;
+    void render(sf::RenderTarget& target) const override;
+    void tick(float deltaTime) override;
     float getPlayerSpeed() const;
 
     std::string getPositionName() const {

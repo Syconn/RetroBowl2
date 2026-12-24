@@ -70,6 +70,9 @@ add_executable(main
         src/engine/InputHandler.h
         src/engine/debug/QuaterbackDebug.cpp
         src/engine/debug/QuaterbackDebug.h
+        src/gameplay/entities/Football.cpp
+        src/gameplay/entities/Football.h
+        src/gameplay/entities/Entity.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

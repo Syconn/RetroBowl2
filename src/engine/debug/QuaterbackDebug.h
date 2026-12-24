@@ -3,6 +3,7 @@
 //
 
 #pragma once
+#include "../../gameplay/entities/Football.h"
 #include "../../gameplay/entities/Player.h"
 #include "DebugInstance.h"
 
@@ -14,10 +15,7 @@ template<typename T> std::string writeVector(sf::Vector2<T> vector2) {
 
 class QuaterbackDebug : public DebugInstance {
 public:
-    explicit QuaterbackDebug(DebugManager &manager, GameEngine &engine) : DebugInstance(manager, engine) {
-        target.setRadius(1.f);
-        target.setFillColor(sf::Color::White);
-    }
+    explicit QuaterbackDebug(DebugManager &manager, GameEngine &engine);
     void renderMenu() override;
     void renderComponents(sf::RenderTarget &target) override;
     void tick(float deltaTime) override;
@@ -29,5 +27,6 @@ private:
     void throwTestTick(float deltaTime);
 
     Player player;
+    Football football;
     sf::CircleShape target;
 };

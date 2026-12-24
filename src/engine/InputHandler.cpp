@@ -14,7 +14,13 @@ void InputHandler::handleEvents(const sf::Event &event) {
             mouse_handler.mouseCurrent = mouseButtonPressed->position;
         }
     } else if (const auto *mouseButtonReleased = event.getIf<sf::Event::MouseButtonReleased>()) {
-        if (mouseButtonReleased->button == mouse_handler.snapOrThrow) mouse_handler.mouseDown = false;
+        if (mouseButtonReleased->button == mouse_handler.snapOrThrow) {
+            if (mouse_handler.releaseCallback) {
+                mouse_handler.releaseCallback(dragDistance() * engine.getSettings().throwScalar);
+                mouse_handler.releaseCallback = nullptr;
+            }
+            mouse_handler.mouseDown = false;
+        }
     } else if (const auto *mouseMoved = event.getIf<sf::Event::MouseMoved>()) {
         mouse_handler.mouseCurrent = mouseMoved->position;
     }
@@ -48,6 +54,10 @@ bool InputHandler::userJukedDown() {
         return true;
     }
     return false;
+}
+
+void InputHandler::registerReleaseCallback(std::function<void(sf::Vector2f)> callback) {
+    if (sf::Mouse::isButtonPressed(mouse_handler.snapOrThrow) && !mouse_handler.releaseCallback) mouse_handler.releaseCallback = std::move(callback);;
 }
 
 sf::Vector2f InputHandler::dragDistance() const {
