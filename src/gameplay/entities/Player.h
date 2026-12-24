@@ -6,9 +6,8 @@
 #include "Entity.h"
 #include "SFML/Graphics.hpp"
 
-inline constexpr unsigned int X_SIZE = 11;
-inline constexpr unsigned int Y_SIZE = 18;
-inline constexpr float PLAYER_JUKE = 5.f;
+inline constexpr unsigned X_SIZE = 11, Y_SIZE = 18, PLAYER_JUKE = 5;
+inline constexpr unsigned MAX_BULLET_DIST = 245, MAX_THROW_DIST = 315, MIN_BULLET_DIST = 100, MIN_THROW_DIST = 115;
 
 struct PlayerVisual {
     sf::RectangleShape body;
@@ -73,6 +72,14 @@ constexpr float getSpeed(const float maxSpeed, const unsigned starRating) {
     const float minSpeed = maxSpeed / 2.0f;
     const float scale = static_cast<float>(starRating - 1) / 9.0f;
     return minSpeed + (maxSpeed - minSpeed) * scale;
+}
+
+constexpr float getThrowDistance(const unsigned strength, const bool bullet) {
+    const auto minThrow = bullet ? MIN_BULLET_DIST : MIN_THROW_DIST;
+    const auto maxThrow = bullet ? MAX_BULLET_DIST : MAX_THROW_DIST;
+    const auto scalar = (static_cast<float>(strength) - 1.f) / 9.f;
+
+    return static_cast<float>(minThrow) + scalar * static_cast<float>(maxThrow - minThrow);
 }
 
 class Player : public Entity {

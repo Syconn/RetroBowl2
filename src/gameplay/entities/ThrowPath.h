@@ -9,6 +9,8 @@
 #include <memory>
 #include <random>
 
+inline constexpr unsigned SPACING = 1;
+
 struct PathDot {
     std::unique_ptr<sf::CircleShape> shape;
     float phase = 0.f;
@@ -16,8 +18,6 @@ struct PathDot {
     float minRadius = 0.5f;
     float maxRadius = 1.f;
 };
-
-inline constexpr unsigned SPACING = 1;
 
 class ThrowPath : public Entity {
 public:

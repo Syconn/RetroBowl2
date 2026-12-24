@@ -68,3 +68,4 @@ char id=122 x=107 y=27 width=6 height=5 xoffset=0 yoffset=2 xadvance=7 page=0 ch
 char id=38 x=115 y=27 width=6 height=7 xoffset=0 yoffset=0 xadvance=7 page=0 chnl=15
 char id=58 x=2 y=34 width=2 height=6 xoffset=0 yoffset=1 xadvance=4 page=0 chnl=15
 char id=46 x=6 y=38 width=2 height=2 xoffset=0 yoffset=6 xadvance=3 yadvance=0 page=0 chnl=0
+char id=45 x=10 y=36 width=4 height=1 xoffset=-1 yoffset=3 xadvance=4 page=0 chnl=15

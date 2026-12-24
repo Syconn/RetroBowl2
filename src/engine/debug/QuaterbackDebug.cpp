@@ -7,11 +7,14 @@
 #include "../GameEngine.h"
 
 #include <imgui.h>
+#include "../../util/ImGuiHelper.h"
 
 void QuaterbackDebug::renderMenu() { // TODO Add Accuracy Hider, and Range Max - end of screen?
     switch (manager.currentState()) {
         case DebugState::THROWING_TEST:
             ImGui::InputFloat("Throw Drag Scalar", &engine.getSettings().throwScalar, 0.5f, 1.f, "%.1f");
+            StarRating("Speed Rating", player.getAttributes().strength);
+            StarRating("Accuracy Rating", player.getAttributes().special);
             break;
         default: break;
     }
@@ -64,9 +67,13 @@ void QuaterbackDebug::throwTestRender(sf::RenderTarget &renderTarget) const {
 
 void QuaterbackDebug::throwTestTick(const float deltaTime) {
     if (const auto dragDist = engine.getInputHandler().dragDistance(); dragDist != sf::Vector2f{}) {
-        throwPath.setup(player.getPosition(), player.getPosition() - dragDist * engine.getSettings().throwScalar, engine.getSettings().bulletPass);
-        engine.getInputHandler().registerReleaseCallback([this] (const sf::Vector2f drag) {
-            football.toss(player.getPosition(), player.getPosition() - drag, engine.getSettings().bulletPass);
+        const auto fixedThrowVector = [&](const sf::Vector2f drag){
+            return drag.normalized() * std::min(getThrowDistance(player.getAttributes().strength, engine.getSettings().bulletPass), drag.length());
+        };
+
+        throwPath.setup(player.getPosition(), player.getPosition() - fixedThrowVector(dragDist * engine.getSettings().throwScalar), engine.getSettings().bulletPass);
+        engine.getInputHandler().registerReleaseCallback([this, fixedThrowVector] (const sf::Vector2f drag) {
+            football.toss(player.getPosition(), player.getPosition() - fixedThrowVector(drag), engine.getSettings().bulletPass);
             engine.getManager().startTimer();
         });
     }
