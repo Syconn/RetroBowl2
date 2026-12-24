@@ -20,9 +20,12 @@ struct KeyBindings {
 
 struct MouseHandler {
     sf::Mouse::Button snapOrThrow = sf::Mouse::Button::Left;
+    sf::Mouse::Button toggleThrow = sf::Mouse::Button::Right; // TODO MAKE EITHER KEYBIND OR BUTTON
+
     sf::Vector2i mouseStart;
     sf::Vector2i mouseCurrent;
-    bool mouseDown = false;
+    bool throwButtonDown = false;
+    bool toggleThrowButtonDown = false;
     std::function<void(sf::Vector2f)> releaseCallback;
 };
 

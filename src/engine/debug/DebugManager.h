@@ -14,6 +14,8 @@ class DebugManager {
     explicit DebugManager(GameEngine& engine) : engine(engine) {
         instances.emplace_back(std::make_unique<PlayerDebug>(*this, engine));
         instances.emplace_back(std::make_unique<QuaterbackDebug>(*this, engine));
+
+        for (const auto & instance : instances) instance->start();
     }
     DebugState& currentState();
     void renderDebugMenu();
@@ -23,6 +25,6 @@ class DebugManager {
   private:
     bool noDebug = false;
     GameEngine& engine;
-    DebugState debugState = DebugState::NONE;
+    DebugState debugState = DebugState::THROWING_TEST;
     std::vector<std::unique_ptr<DebugInstance>> instances;
 };

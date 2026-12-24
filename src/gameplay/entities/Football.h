@@ -7,9 +7,10 @@
 #include "SFML/Graphics/RectangleShape.hpp"
 
 constexpr unsigned WIDTH = 6, HEIGHT = 3;
-constexpr float THROW_SPEED = 140.f, BULLET_SPEED = 180.f;
+constexpr unsigned THROW_SPEED = 140, BULLET_SPEED = 285;
+constexpr unsigned THROW_ARC = 80, BULLET_ARC = 250;
 
-inline bool moveTowards(sf::Vector2f& position, const sf::Vector2f start, const sf::Vector2f end, const float speed, const float deltaTime) {
+inline bool moveTowards(sf::Vector2f &position, const sf::Vector2f end, const float speed, const float deltaTime) {
     const sf::Vector2f direction = end - position;
     const float distance = std::sqrt(direction.x * direction.x + direction.y * direction.y);
     const float step = speed * deltaTime;

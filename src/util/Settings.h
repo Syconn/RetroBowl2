@@ -12,11 +12,11 @@ struct GameView {
 
 struct DebugSettings {
     float speed = 10.f;
-    bool bulletPass{};
 };
 
 struct Settings {
     float throwScalar = 2.f; // Configurable
+    bool bulletPass{};
     GameView view;
     DebugSettings debug;
 };

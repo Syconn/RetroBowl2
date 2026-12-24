@@ -52,8 +52,8 @@ void Football::toss(const sf::Vector2f start, const sf::Vector2f end, const bool
     endPoint = end;
     isBullet = bullet;
     elapsed = 0.f;
-    arcHeight = 10.f * distance / 55.f;
-    duration = distance / (isBullet ? BULLET_SPEED : THROW_SPEED);
+    arcHeight = 10.f * distance / static_cast<float>(isBullet ? BULLET_ARC : THROW_ARC);
+    duration = distance / static_cast<float>(isBullet ? BULLET_SPEED : THROW_SPEED);
 }
 
 bool Football::collides(const sf::Vector2f point) const {

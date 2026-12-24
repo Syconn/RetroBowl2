@@ -73,6 +73,8 @@ add_executable(main
         src/gameplay/entities/Football.cpp
         src/gameplay/entities/Football.h
         src/gameplay/entities/Entity.h
+        src/gameplay/entities/ThrowPath.cpp
+        src/gameplay/entities/ThrowPath.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

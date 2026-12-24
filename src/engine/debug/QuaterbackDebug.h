@@ -5,6 +5,7 @@
 #pragma once
 #include "../../gameplay/entities/Football.h"
 #include "../../gameplay/entities/Player.h"
+#include "../../gameplay/entities/ThrowPath.h"
 #include "DebugInstance.h"
 
 struct Settings;
@@ -15,7 +16,7 @@ template<typename T> std::string writeVector(sf::Vector2<T> vector2) {
 
 class QuaterbackDebug : public DebugInstance {
 public:
-    explicit QuaterbackDebug(DebugManager &manager, GameEngine &engine);
+    explicit QuaterbackDebug(DebugManager &manager, GameEngine &engine) : DebugInstance(manager, engine) {}
     void renderMenu() override;
     void renderComponents(sf::RenderTarget &target) override;
     void tick(float deltaTime) override;
@@ -28,5 +29,5 @@ private:
 
     Player player;
     Football football;
-    sf::CircleShape target;
+    ThrowPath throwPath;
 };

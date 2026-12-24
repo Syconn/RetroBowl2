@@ -3,15 +3,18 @@
 //
 
 #include "InputHandler.h"
-
 #include "GameEngine.h"
 
 void InputHandler::handleEvents(const sf::Event &event) {
     if (const auto *mouseButtonPressed = event.getIf<sf::Event::MouseButtonPressed>()) {
-        if (mouseButtonPressed->button == mouse_handler.snapOrThrow && !mouse_handler.mouseDown) {
-            mouse_handler.mouseDown = true;
+        if (mouseButtonPressed->button == mouse_handler.snapOrThrow && !mouse_handler.throwButtonDown) {
+            mouse_handler.throwButtonDown = true;
             mouse_handler.mouseStart = mouseButtonPressed->position;
             mouse_handler.mouseCurrent = mouseButtonPressed->position;
+        }
+        if (mouseButtonPressed->button == mouse_handler.toggleThrow && !mouse_handler.toggleThrowButtonDown) {
+            mouse_handler.toggleThrowButtonDown = true;
+            engine.getSettings().bulletPass = !engine.getSettings().bulletPass;
         }
     } else if (const auto *mouseButtonReleased = event.getIf<sf::Event::MouseButtonReleased>()) {
         if (mouseButtonReleased->button == mouse_handler.snapOrThrow) {
@@ -19,8 +22,9 @@ void InputHandler::handleEvents(const sf::Event &event) {
                 mouse_handler.releaseCallback(dragDistance() * engine.getSettings().throwScalar);
                 mouse_handler.releaseCallback = nullptr;
             }
-            mouse_handler.mouseDown = false;
+            mouse_handler.throwButtonDown = false;
         }
+        if (mouseButtonReleased->button == mouse_handler.toggleThrow) mouse_handler.toggleThrowButtonDown = false;
     } else if (const auto *mouseMoved = event.getIf<sf::Event::MouseMoved>()) {
         mouse_handler.mouseCurrent = mouseMoved->position;
     }
@@ -61,7 +65,7 @@ void InputHandler::registerReleaseCallback(std::function<void(sf::Vector2f)> cal
 }
 
 sf::Vector2f InputHandler::dragDistance() const {
-    if (!mouse_handler.mouseDown) return {0.f, 0.f};
+    if (!mouse_handler.throwButtonDown) return {0.f, 0.f};
 
     const auto start = engine.getRenderer().mapPixelToWorld(mouse_handler.mouseStart);
     const auto current = engine.getRenderer().mapPixelToWorld(mouse_handler.mouseCurrent);
