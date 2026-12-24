@@ -18,7 +18,7 @@ struct KeyBindings {
 struct MouseHandler {
     sf::Mouse::Button snapOrThrow = sf::Mouse::Button::Left;
     sf::Vector2i mouseStart;
-
+    bool mouseDown = false;
 };
 
 class InputHandler {

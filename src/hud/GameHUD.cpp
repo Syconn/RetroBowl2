@@ -17,7 +17,7 @@ void GameHUD::render(sf::RenderWindow& window) {
 
     window.draw(bar);
 
-    const std::string left; // Scoreboard
+    const std::string left = manager.leftText(); // Scoreboard
     const std::string center = manager.centerText(); // Qtr + Time
     const std::string right; // YDS + Down
     constexpr float scale = 2.f;
@@ -29,4 +29,6 @@ void GameHUD::render(sf::RenderWindow& window) {
 
     const sf::Vector2f rightSize = font.measure(right, scale);
     font.draw(window, right, {screenSize.x - rightSize.x - padding, 12.5f}, scale);
+
+    manager.resetDebugText();
 }

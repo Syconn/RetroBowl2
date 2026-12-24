@@ -26,6 +26,9 @@ class GameManager {
     void endTimer();
     void tick(float deltaTime);
     void render(sf::RenderWindow &window);
+    void setDebugText(const std::string &text);
+    void resetDebugText();
+    std::string leftText();
     std::string centerText() const;
 
   private:
@@ -36,5 +39,6 @@ class GameManager {
 
     BitmapFont font;
     GameHUD hud;
+    std::string debugText;
     Settings &settings;
 };

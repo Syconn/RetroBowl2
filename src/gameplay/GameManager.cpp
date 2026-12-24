@@ -26,6 +26,19 @@ void GameManager::render(sf::RenderWindow& window) {
     hud.render(window);
 }
 
+void GameManager::setDebugText(const std::string &text) {
+    debugText = text;
+}
+
+void GameManager::resetDebugText() {
+    debugText = "";
+}
+
+std::string GameManager::leftText() {
+    if (!debugText.empty()) return debugText;
+    return "";
+}
+
 std::string GameManager::centerText() const {
     return getTimerStr(time);
 }

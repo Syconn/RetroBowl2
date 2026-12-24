@@ -5,7 +5,14 @@
 #include "InputHandler.h"
 
 void InputHandler::handleEvents(const sf::Event& event) {
-
+    if (const auto* mouseButtonPressed = event.getIf<sf::Event::MouseButtonPressed>()) {
+        if (!mouse_handler.mouseDown && mouseButtonPressed->button == mouse_handler.snapOrThrow) {
+            mouse_handler.mouseDown = true;
+            mouse_handler.mouseStart = sf::Mouse::getPosition();
+        }
+    } else if (const auto* mouseButtonReleased = event.getIf<sf::Event::MouseButtonReleased>()) {
+        if (mouseButtonReleased->button == mouse_handler.snapOrThrow) mouse_handler.mouseDown = false;
+    }
 }
 
 bool InputHandler::userJukedUp() {
@@ -38,13 +45,9 @@ bool InputHandler::userJukedDown() {
     return false;
 }
 
-bool InputHandler::throwDown() const {
-    return sf::Mouse::isButtonPressed(mouse_handler.snapOrThrow);
-}
-
 sf::Vector2i InputHandler::dragDistance() {
-    // if ()
-    return sf::Mouse::getPosition() - mouse_handler.mouseStart;
+    if (!mouse_handler.mouseDown) return {0, 0};
+    return mouse_handler.mouseStart - sf::Mouse::getPosition();
 }
 
 KeyBindings &InputHandler::getBindings() {

@@ -60,7 +60,7 @@ void QuaterbackDebug::throwTestRender(sf::RenderTarget &target) const {
 }
 
 void QuaterbackDebug::throwTestTick(float deltaTime) {
-    if (engine.getInputHandler().throwDown()) {
-        
+    if (const auto dragDist = engine.getInputHandler().dragDistance(); dragDist != sf::Vector2i{}) {
+        engine.getManager().setDebugText(std::to_string(dragDist.x) + "X " + std::to_string(dragDist.y) + "Y");
     }
 }
