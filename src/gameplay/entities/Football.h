@@ -37,4 +37,8 @@ private:
     sf::Vector2f startPoint;
     sf::Vector2f endPoint;
     bool isBullet{};
+    float baseAngle{};
+    float elapsed{};
+    float duration{};
+    float arcHeight = 20.f; // Use to determine catchability, make extreme for kickoffs
 };
