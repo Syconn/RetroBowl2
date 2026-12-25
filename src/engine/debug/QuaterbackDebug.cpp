@@ -65,7 +65,7 @@ void QuaterbackDebug::throwTestRender(sf::RenderTarget &renderTarget) const {
     if (engine.getInputHandler().dragDistance() != sf::Vector2f{}) throwPath.render(renderTarget);
 }
 
-void QuaterbackDebug::throwTestTick(const float deltaTime) {
+void QuaterbackDebug::throwTestTick(const float deltaTime) { // TODO look at Gemini stamina System
     if (const auto dragDist = engine.getInputHandler().dragDistance(); dragDist != sf::Vector2f{}) {
         const auto fixedThrowVector = [&](const sf::Vector2f drag){
             return drag.normalized() * std::min(getThrowDistance(player.getAttributes().strength, engine.getSettings().bulletPass), drag.length());
