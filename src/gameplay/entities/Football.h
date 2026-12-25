@@ -25,12 +25,18 @@ inline bool moveTowards(sf::Vector2f &position, const sf::Vector2f end, const fl
     return false;
 }
 
+struct Bounce {
+    bool bouncing = false;
+    float bounceElapsed = 0.f;
+    float bounceDuration = 0.4f;
+    float bounceHeight = 12.f;
+};
+
 class Football : public Entity {
 public:
     Football() {
         shape.setOrigin(shape.getGeometricCenter());
         target.setFillColor(sf::Color::Transparent);
-        target.setOutlineColor(sf::Color::Yellow);
         target.setOutlineThickness(1.f);
     }
     void setPosition(sf::Vector2f) override;
@@ -45,6 +51,7 @@ private:
     sf::CircleShape target{2};
     sf::Vector2f startPoint;
     sf::Vector2f endPoint;
+    Bounce bounce;
     bool isBullet{};
     float baseAngle{};
     float elapsed{};

@@ -9,7 +9,7 @@
 #include <imgui.h>
 #include "../../util/ImGuiHelper.h"
 
-void QuaterbackDebug::renderMenu() { // TODO Add Accuracy Hider, and Range Max - end of screen?
+void QuaterbackDebug::renderMenu() {
     switch (manager.currentState()) {
         case DebugState::THROWING_TEST:
             ImGui::InputFloat("Throw Drag Scalar", &engine.getSettings().throwScalar, 0.5f, 1.f, "%.1f");
