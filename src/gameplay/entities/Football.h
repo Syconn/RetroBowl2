@@ -28,6 +28,7 @@ inline bool moveTowards(sf::Vector2f &position, const sf::Vector2f end, const fl
 class Football : public Entity {
 public:
     Football() {
+        shape.setOrigin(shape.getGeometricCenter());
         target.setFillColor(sf::Color::Transparent);
         target.setOutlineColor(sf::Color::Yellow);
         target.setOutlineThickness(1.f);

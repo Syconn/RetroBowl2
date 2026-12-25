@@ -40,7 +40,7 @@ bool Football::tickMoving(const float deltaTime) {
 
 void Football::toss(const sf::Vector2f start, const sf::Vector2f end, const bool bullet) {
     shape.setPosition(start);
-    target.setPosition(end);
+    target.setPosition(end - sf::Vector2f{1.5f, 1.5f});
 
     const sf::Vector2f direction = end - start;
     const float distance = std::sqrt(direction.x * direction.x + direction.y * direction.y);
