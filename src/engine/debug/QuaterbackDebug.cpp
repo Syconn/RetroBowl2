@@ -71,7 +71,7 @@ void QuaterbackDebug::throwTestTick(const float deltaTime) {
             return drag.normalized() * std::min(getThrowDistance(player.getAttributes().strength, engine.getSettings().bulletPass), drag.length());
         };
 
-        throwPath.setup(player.getPosition(), player.getPosition() - fixedThrowVector(dragDist * engine.getSettings().throwScalar), engine.getSettings().bulletPass);
+        throwPath.setup(player.getPosition(), player.getPosition() - fixedThrowVector(dragDist * engine.getSettings().throwScalar), player.getAttributes().special, engine.getSettings().bulletPass);
         engine.getInputHandler().registerReleaseCallback([this, fixedThrowVector] (const sf::Vector2f drag) {
             football.toss(player.getPosition(), player.getPosition() - fixedThrowVector(drag), engine.getSettings().bulletPass);
             engine.getManager().startTimer();

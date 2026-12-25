@@ -12,8 +12,9 @@ sf::Vector2f Football::getPosition() const {
     return shape.getPosition();
 }
 
-void Football::render(sf::RenderTarget &target) const {
-    target.draw(shape);
+void Football::render(sf::RenderTarget &renderTarget) const {
+    renderTarget.draw(target);
+    renderTarget.draw(shape);
 }
 
 void Football::tick(const float deltaTime) {
@@ -39,6 +40,7 @@ bool Football::tickMoving(const float deltaTime) {
 
 void Football::toss(const sf::Vector2f start, const sf::Vector2f end, const bool bullet) {
     shape.setPosition(start);
+    target.setPosition(end);
 
     const sf::Vector2f direction = end - start;
     const float distance = std::sqrt(direction.x * direction.x + direction.y * direction.y);

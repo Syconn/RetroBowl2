@@ -21,20 +21,16 @@ struct PathDot {
 
 class ThrowPath : public Entity {
 public:
-    ThrowPath(): gen(rd()) {
-        target.setRadius(1.f);
-        target.setFillColor(sf::Color::White);
-    }
+    ThrowPath(): gen(rd()) {}
     void setPosition(sf::Vector2f) override {}
     [[nodiscard]] sf::Vector2f getPosition() const override { return sf::Vector2f{}; }
     void render(sf::RenderTarget& renderTarget) const override;
     void tick(float deltaTime) override;
-    void setup(sf::Vector2f, sf::Vector2f, bool isBullet);
+    void setup(sf::Vector2f, sf::Vector2f, unsigned strength, bool isBullet);
 private:
     sf::Vector2f startPoint;
     sf::Vector2f endPoint;
     bool bullet{};
-    sf::CircleShape target;
     std::vector<PathDot> pathCircles;
     std::random_device rd;
     std::mt19937 gen;

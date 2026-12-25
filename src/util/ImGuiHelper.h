@@ -42,6 +42,7 @@ inline void KeybindButton(const char* label, sf::Keyboard::Scancode& key) {
 inline bool StarRating(const char* label, unsigned& rating) {
     bool changed = false;
 
+    ImGui::PushID(label);
     ImGui::Text("%s", label);
     ImGui::SameLine();
 
@@ -57,5 +58,6 @@ inline bool StarRating(const char* label, unsigned& rating) {
         if (i == 9) ImGui::Text("%u Rating", rating);
         ImGui::PopID();
     }
+    ImGui::PopID();
     return changed;
 }

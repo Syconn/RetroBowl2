@@ -4,6 +4,7 @@
 
 #pragma once
 #include "Entity.h"
+#include "SFML/Graphics/CircleShape.hpp"
 #include "SFML/Graphics/RectangleShape.hpp"
 
 constexpr unsigned WIDTH = 6, HEIGHT = 3;
@@ -26,15 +27,21 @@ inline bool moveTowards(sf::Vector2f &position, const sf::Vector2f end, const fl
 
 class Football : public Entity {
 public:
-    void setPosition(sf::Vector2f position) override;
+    Football() {
+        target.setFillColor(sf::Color::Transparent);
+        target.setOutlineColor(sf::Color::Yellow);
+        target.setOutlineThickness(1.f);
+    }
+    void setPosition(sf::Vector2f) override;
     [[nodiscard]] sf::Vector2f getPosition() const override;
-    void render(sf::RenderTarget& target) const override;
+    void render(sf::RenderTarget&) const override;
     void tick(float deltaTime) override;
     bool tickMoving(float deltaTime);
     void toss(sf::Vector2f start, sf::Vector2f end, bool bullet);
     bool collides(sf::Vector2f point) const;
 private:
     sf::RectangleShape shape{{WIDTH, HEIGHT}};
+    sf::CircleShape target{2};
     sf::Vector2f startPoint;
     sf::Vector2f endPoint;
     bool isBullet{};
