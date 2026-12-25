@@ -11,6 +11,8 @@ GameEngine::GameEngine(): window(sf::VideoMode(GetWindowSize()), "Retro Bowl 2")
     // TODO Move to Resource Manager
     const sf::Image icon("resources/assets/icon.png");
     window.setIcon(icon);
+
+    // resourceManager.getData().getJson("sprites/football");
 }
 
 void GameEngine::run() {
@@ -71,4 +73,8 @@ Settings &GameEngine::getSettings() {
 
 RenderEngine &GameEngine::getRenderer() {
     return renderer;
+}
+
+ResourceManager &GameEngine::getResources() {
+    return resourceManager;
 }

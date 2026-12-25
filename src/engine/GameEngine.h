@@ -12,6 +12,7 @@
 #include "../util/Settings.h"
 #include "RenderEngine.h"
 #include "debug/DebugManager.h"
+#include "resource/ResourceManager.h"
 
 inline sf::Vector2u GetWindowSize() {
     const auto desktop = sf::VideoMode::getDesktopMode().size;
@@ -34,6 +35,7 @@ class GameEngine {
     InputHandler& getInputHandler();
     Settings& getSettings();
     RenderEngine& getRenderer();
+    ResourceManager& getResources();
 
   private:
     void processEvents();
@@ -46,4 +48,5 @@ class GameEngine {
     DebugManager debugger;
     GameManager gameManager;
     InputHandler inputHandler;
+    ResourceManager resourceManager;
 };

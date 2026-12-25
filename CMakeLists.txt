@@ -77,6 +77,12 @@ add_executable(main
         src/gameplay/entities/Entity.h
         src/gameplay/entities/ThrowPath.cpp
         src/gameplay/entities/ThrowPath.h
+        src/engine/resource/DataManager.cpp
+        src/engine/resource/DataManager.h
+        src/engine/resource/ResourceManager.cpp
+        src/engine/resource/ResourceManager.h
+        src/engine/resource/TextureAtlas.cpp
+        src/engine/resource/TextureAtlas.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)
@@ -89,10 +95,4 @@ target_link_libraries(main PRIVATE
 
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
         PROPERTY VS_STARTUP_PROJECT main
-)
-
-add_custom_command(TARGET main POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "${CMAKE_SOURCE_DIR}/resources"
-        "$<TARGET_FILE_DIR:main>/resources"
 )

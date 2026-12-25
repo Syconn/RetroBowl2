@@ -22,7 +22,7 @@ class RenderEngine {
 
     Settings &settings;
 
-    //TODO TEMP
+    //TODO Texture Manager
     sf::Texture backgroundTexture;
     sf::Sprite background;
 };

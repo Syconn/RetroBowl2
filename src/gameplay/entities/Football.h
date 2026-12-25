@@ -32,9 +32,13 @@ struct Bounce {
     float bounceHeight = 12.f;
 };
 
+enum class Type {
+    DEFAULT, BROWN, FULL_LACES, NO_LACES, BLACK, HALF_LACES, WHITE;
+};
+
 class Football : public Entity {
 public:
-    Football() {
+    Football(Type type = Type::DEFAULT): type(type) {
         shape.setOrigin(shape.getGeometricCenter());
         target.setFillColor(sf::Color::Transparent);
         target.setOutlineThickness(1.f);
@@ -52,6 +56,7 @@ private:
     sf::Vector2f startPoint;
     sf::Vector2f endPoint;
     Bounce bounce;
+    Type type;
     bool isBullet{};
     float baseAngle{};
     float elapsed{};
