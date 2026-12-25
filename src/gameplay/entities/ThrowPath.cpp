@@ -32,17 +32,14 @@ void ThrowPath::setup(const sf::Vector2f start, const sf::Vector2f end, const un
     const sf::Vector2f direction = end - start;
     const float distance = std::sqrt(direction.x * direction.x + direction.y * direction.y);
     const float spacing = SPACING + distance * 0.1f;
-    // const float dotScalar = 1.f / 3.f + (static_cast<float>(strength) - 1.f) / 9.f * (2.f / 3.f);
-    // const int dotCount = std::max(1, static_cast<int>(distance / spacing * dotScalar));
-    // // const int dotCount = std::max(1, static_cast<int>(distance / spacing));
-    // const float arcHeight = 10.f * distance / static_cast<float>(isBullet ? BULLET_ARC : THROW_ARC);
-
-    const int dotCount = std::max(1, static_cast<int>(distance / spacing));
-    const float dotScalar = 1.f / 3.f + (static_cast<float>(strength) - 1.f) / 9.f * 0.5f;
+    const float accuracyScalar = 1.f / 3.f + (static_cast<float>(strength) - 1.f) / 9.f * (1.f / 2.f);
     const float arcHeight = 10.f * distance / static_cast<float>(isBullet ? BULLET_ARC : THROW_ARC);
+    const int dotCount = std::max(1, static_cast<int>(distance / spacing));
+    const int visibleDots = std::max(1, static_cast<int>(static_cast<float>(dotCount) * accuracyScalar));
+    const int adjustedDots = visibleDots + static_cast<int>(static_cast<float>(dotCount - visibleDots) * 0.15f);
 
-    for (int i = 0; i <= dotCount; i++) {
-        const float progress = static_cast<float>(i) / static_cast<float>(dotCount) * dotScalar;
+    for (int i = 0; i <= adjustedDots; i++) {
+        const float progress = static_cast<float>(i) / static_cast<float>(adjustedDots) * accuracyScalar;
         const float arc = 4.f * arcHeight * progress * (1.f - progress);
         const sf::Vector2f position = start + direction * progress + sf::Vector2f{0.f, -arc};
 

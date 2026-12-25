@@ -9,7 +9,7 @@
 #include <memory>
 #include <random>
 
-inline constexpr unsigned SPACING = 1;
+inline constexpr unsigned SPACING = 2;
 
 struct PathDot {
     std::unique_ptr<sf::CircleShape> shape;
