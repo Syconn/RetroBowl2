@@ -21,7 +21,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(DataType, {
     {DataType::SPRITE_SHEET, "sprite_sheet"}
 })
 
-constexpr DataType loadType(const nlohmann::json& data) {
+inline DataType loadType(const nlohmann::json& data) {
     return data.value("type", DataType::Unknown);
 }
 
