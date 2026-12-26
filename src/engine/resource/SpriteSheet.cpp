@@ -14,10 +14,18 @@ void SpriteSheet::render(sf::RenderTarget &target) const {
     if (shape != nullptr) target.draw(*shape);
 }
 
-void SpriteSheet::tick(float deltaTicks) {
-    if (type == SpriteType::ANIMATED) {
+void SpriteSheet::tick(const float deltaTime) {
+    if (type != SpriteType::ANIMATED) return;
 
+    sheet.frameTimer += deltaTime;
+
+    while (sheet.frameTimer >= sheet.animation.frameTime) {
+        sheet.frameTimer -= sheet.animation.frameTime;
+        sheet.frame++;
+        if (sheet.frame >= sheet.animation.frames) sheet.frame = 0;
     }
+
+    shape->setTextureRect(getFrame(sheet));
 }
 
 void SpriteSheet::setPosition(const sf::Vector2f pos) const {

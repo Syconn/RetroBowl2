@@ -10,7 +10,7 @@
     "y": 3
   },
   "animation": {
-    "frameTime": 2,
+    "frameTime": 0.2,
     "frames": 4,
     "gap": 0,
     "vertical": true

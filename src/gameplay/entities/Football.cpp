@@ -39,6 +39,7 @@ bool Football::tickMoving(const float deltaTime) {
         spriteSheet.setRotation(sf::degrees(baseAngle - tilt));
         spriteSheet.setScale({scale, scale});
 
+        spriteSheet.tick(deltaTime);
         return true;
     }
 
