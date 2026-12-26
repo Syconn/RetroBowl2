@@ -14,9 +14,13 @@ struct DebugSettings {
     float speed = 10.f;
 };
 
+struct Preferences {
+    float throwScalar = 2.f;
+};
+
 struct Settings {
-    float throwScalar = 2.f; // Configurable
     bool bulletPass{};
     GameView view;
     DebugSettings debug;
+    Preferences preferences;
 };

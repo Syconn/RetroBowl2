@@ -19,7 +19,7 @@ void InputHandler::handleEvents(const sf::Event &event) {
     } else if (const auto *mouseButtonReleased = event.getIf<sf::Event::MouseButtonReleased>()) {
         if (mouseButtonReleased->button == mouse_handler.snapOrThrow) {
             if (mouse_handler.releaseCallback) {
-                mouse_handler.releaseCallback(dragDistance() * engine.getSettings().throwScalar);
+                mouse_handler.releaseCallback(dragDistance() * engine.getSettings().preferences.throwScalar);
                 mouse_handler.releaseCallback = nullptr;
             }
             mouse_handler.throwButtonDown = false;

@@ -14,7 +14,7 @@ QuaterbackDebug::QuaterbackDebug(DebugManager &manager, GameEngine &engine): Deb
 void QuaterbackDebug::renderMenu() {
     switch (manager.currentState()) {
         case DebugState::THROWING_TEST:
-            ImGui::InputFloat("Throw Drag Scalar", &engine.getSettings().throwScalar, 0.5f, 1.f, "%.1f");
+            ImGui::InputFloat("Throw Drag Scalar", &engine.getSettings().preferences.throwScalar, 0.5f, 1.f, "%.1f");
             StarRating("Speed Rating", player.getAttributes().strength);
             StarRating("Accuracy Rating", player.getAttributes().special);
             break;
@@ -73,7 +73,7 @@ void QuaterbackDebug::throwTestTick(const float deltaTime) { // TODO look at Gem
             return drag.normalized() * std::min(getThrowDistance(player.getAttributes().strength, engine.getSettings().bulletPass), drag.length());
         };
 
-        throwPath.setup(player.getPosition(), player.getPosition() - fixedThrowVector(dragDist * engine.getSettings().throwScalar), player.getAttributes().special, engine.getSettings().bulletPass);
+        throwPath.setup(player.getPosition(), player.getPosition() - fixedThrowVector(dragDist * engine.getSettings().preferences.throwScalar), player.getAttributes().special, engine.getSettings().bulletPass);
         engine.getInputHandler().registerReleaseCallback([this, fixedThrowVector] (const sf::Vector2f drag) {
             football.toss(player.getPosition(), player.getPosition() - fixedThrowVector(drag), engine.getSettings().bulletPass);
             engine.getManager().startTimer();
