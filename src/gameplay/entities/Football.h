@@ -40,7 +40,7 @@ enum class Type {
 
 class Football : public Entity {
 public:
-    explicit Football(TextureAtlas& atlas, const Type type = Type::DEFAULT): spriteSheet(atlas, "spritesheets/football.png", SpriteType::ANIMATED), type(type) {
+    explicit Football(TextureAtlas& atlas, const Type type = Type::DEFAULT): spriteSheet(atlas, "spritesheets/football.png", static_cast<unsigned short>(type), SpriteType::ANIMATED), type(type) {
         sf::RectangleShape shape{{WIDTH, HEIGHT}};
         shape.setOrigin(shape.getGeometricCenter());
         spriteSheet.setupSheet(std::make_unique<sf::RectangleShape>(shape));

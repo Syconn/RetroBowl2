@@ -18,7 +18,6 @@ void SpriteSheet::tick(const float deltaTime) {
     if (type != SpriteType::ANIMATED) return;
 
     sheet.frameTimer += deltaTime;
-
     while (sheet.frameTimer >= sheet.animation.frameTime) {
         sheet.frameTimer -= sheet.animation.frameTime;
         sheet.frame++;
