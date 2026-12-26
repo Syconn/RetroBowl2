@@ -33,12 +33,12 @@ struct Bounce {
 };
 
 enum class Type {
-    DEFAULT, BROWN, FULL_LACES, NO_LACES, BLACK, HALF_LACES, WHITE;
+    DEFAULT, BROWN, FULL_LACES, NO_LACES, BLACK, HALF_LACES, WHITE
 };
 
 class Football : public Entity {
 public:
-    Football(Type type = Type::DEFAULT): type(type) {
+    explicit Football(const Type type = Type::DEFAULT): type(type) {
         shape.setOrigin(shape.getGeometricCenter());
         target.setFillColor(sf::Color::Transparent);
         target.setOutlineThickness(1.f);

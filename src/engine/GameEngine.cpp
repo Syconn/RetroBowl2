@@ -5,14 +5,11 @@
 #include "GameEngine.h"
 #include "imgui-SFML.h"
 
-GameEngine::GameEngine(): window(sf::VideoMode(GetWindowSize()), "Retro Bowl 2"), renderer(window, settings), debugger(*this), gameManager(settings), inputHandler(*this, window) {
+GameEngine::GameEngine(): window(sf::VideoMode(GetWindowSize()), "Retro Bowl 2"), renderer(*this, window), debugger(*this), gameManager(settings), inputHandler(*this, window) {
     window.setVerticalSyncEnabled(true);
 
-    // TODO Move to Resource Manager
     const sf::Image icon("resources/assets/icon.png");
     window.setIcon(icon);
-
-    // resourceManager.getData().getJson("sprites/football");
 }
 
 void GameEngine::run() {

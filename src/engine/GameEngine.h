@@ -42,11 +42,11 @@ class GameEngine {
     void tick(float deltaTime);
     void render();
 
+    ResourceManager resourceManager;
     sf::RenderWindow window;
     Settings settings;
     RenderEngine renderer;
     DebugManager debugger;
     GameManager gameManager;
     InputHandler inputHandler;
-    ResourceManager resourceManager;
 };

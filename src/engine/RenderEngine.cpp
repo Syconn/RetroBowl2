@@ -3,10 +3,13 @@
 //
 
 #include "RenderEngine.h"
+
+#include "GameEngine.h"
+
 #include <algorithm>
 
 //TODO TEMP BACKGROUND LOADER
-RenderEngine::RenderEngine(sf::RenderWindow &window, Settings &settings) : window(window), settings(settings), backgroundTexture("resources/assets/field.png"), background(backgroundTexture) {
+RenderEngine::RenderEngine(GameEngine& engine, sf::RenderWindow& window): background(engine.getResources().getAtlas().getTexture("field.png")), window(window), settings(engine.getSettings()) {
     gameView.setSize({VIEW_WIDTH, VIEW_HEIGHT});
     gameView.setCenter({settings.view.xView, Y_VIEW});
     window.setView(gameView);

@@ -7,3 +7,7 @@
 DataManager &ResourceManager::getData() {
     return data;
 }
+
+TextureAtlas &ResourceManager::getAtlas() {
+    return atlas;
+}

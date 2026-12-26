@@ -9,19 +9,33 @@
 #include <stdexcept>
 
 namespace fs = std::filesystem;
-using json = nlohmann::json;
 
-inline json loadJson(const fs::path &path) {
+enum class DataType {
+    Unknown = 0, TEXTURE, SPRITE, SPRITE_SHEET
+};
+
+NLOHMANN_JSON_SERIALIZE_ENUM(DataType, {
+    {DataType::Unknown, nullptr},
+    {DataType::TEXTURE, "texture"},
+    {DataType::SPRITE, "sprite"},
+    {DataType::SPRITE_SHEET, "sprite_sheet"}
+})
+
+constexpr DataType loadType(const nlohmann::json& data) {
+    return data.value("type", DataType::Unknown);
+}
+
+inline nlohmann::json loadJson(const fs::path &path) {
     std::ifstream file(path);
 
     if (!file.is_open()) throw std::runtime_error("Failed to open JSON file: " + path.string());
     if (!file.is_open()) throw std::runtime_error("Failed to open JSON file: " + path.string());
 
     try {
-        json data;
+        nlohmann::json data;
         file >> data;
         return data;
-    } catch (const json::parse_error& e) {
+    } catch (const nlohmann::json::parse_error& e) {
         std::cerr << "Failed parsing: " << path << '\n';
         std::cerr << e.what() << '\n';
         throw;
@@ -36,30 +50,15 @@ inline std::vector<fs::path> getJsonFiles(const fs::path &dir) {
     return jsonFiles;
 }
 
-struct Data {
-    std::string type;
-    std::optional<std::string> texture;
-};
-
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Data, type, texture)
-
-
-// json data = dataManager.getJson("sprites/football"); TODO look here
-// SpriteSheetData spriteData = data.get<SpriteSheetData>();
-
 class ResourceManager;
 
 class DataManager {
   public:
-    explicit DataManager(ResourceManager &manager) : manager(manager) {
-        const auto files = getJsonFiles("resources/data");
-        for (const auto &f : files) jsonFiles[f.generic_string()] = loadJson(f);
-    }
-    json getJson(const std::string& id) {
-        return jsonFiles.at("resources/data/" + id + ".json");
-    }
+    explicit DataManager(ResourceManager &manager);
+    void handleData(const nlohmann::json&) const;
+    nlohmann::json getJson(const std::string& id);
 
   private:
     ResourceManager &manager;
-    std::unordered_map<std::string, json> jsonFiles;
+    std::unordered_map<std::string, nlohmann::json> jsonFiles;
 };
