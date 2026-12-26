@@ -18,7 +18,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(DataType, {
     {DataType::Unknown, nullptr},
     {DataType::TEXTURE, "texture"},
     {DataType::SPRITE, "sprite"},
-    {DataType::SPRITE_SHEET, "sprite_sheet"}
+    {DataType::SPRITE_SHEET, "spriteSheet"}
 })
 
 inline DataType loadType(const nlohmann::json& data) {

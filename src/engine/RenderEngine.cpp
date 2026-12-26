@@ -8,7 +8,6 @@
 
 #include <algorithm>
 
-//TODO TEMP BACKGROUND LOADER
 RenderEngine::RenderEngine(GameEngine& engine, sf::RenderWindow& window): background(engine.getResources().getAtlas().getTexture("field.png")), window(window), settings(engine.getSettings()) {
     gameView.setSize({VIEW_WIDTH, VIEW_HEIGHT});
     gameView.setCenter({settings.view.xView, Y_VIEW});

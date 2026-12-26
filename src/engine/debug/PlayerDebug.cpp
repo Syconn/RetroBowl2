@@ -68,7 +68,7 @@ void PlayerDebug::speedTest() {
     engine.getSettings().view.xView = 650.f;
 }
 
-void PlayerDebug::speedTestRender(sf::RenderTarget& target) const {
+void PlayerDebug::speedTestRender(sf::RenderTarget& target) {
     player.render(target);
 }
 
@@ -84,7 +84,7 @@ void PlayerDebug::movementTest() {
     engine.getManager().startTimer();
 }
 
-void PlayerDebug::movementTestRender(sf::RenderTarget &target) const {
+void PlayerDebug::movementTestRender(sf::RenderTarget &target) {
     player.render(target);
 }
 

@@ -18,7 +18,7 @@ sf::Vector2f Player::getPosition() const {
     return visual.body.getPosition();
 }
 
-void Player::render(sf::RenderTarget &target) const {
+void Player::render(sf::RenderTarget &target) {
     target.draw(visual.body);
 }
 

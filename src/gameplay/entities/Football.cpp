@@ -5,16 +5,16 @@
 #include "Football.h"
 
 void Football::setPosition(const sf::Vector2f position) {
-    shape.setPosition(position);
+    spriteSheet.setPosition(position);
 }
 
 sf::Vector2f Football::getPosition() const {
-    return shape.getPosition();
+    return spriteSheet.getPosition();
 }
 
-void Football::render(sf::RenderTarget &renderTarget) const {
+void Football::render(sf::RenderTarget &renderTarget) {
     renderTarget.draw(target);
-    renderTarget.draw(shape);
+    spriteSheet.render(renderTarget);
 }
 
 void Football::tick(const float deltaTime) {
@@ -35,9 +35,9 @@ bool Football::tickMoving(const float deltaTime) {
         const float tilt = std::atan(arcSlope / direction.length()) * 180.f / 3.14159265f;
         const float scale = 1.f + 0.65f * (arc / arcHeight);
 
-        shape.setPosition({position.x, position.y - arc});
-        shape.setRotation(sf::degrees(baseAngle - tilt));
-        shape.setScale({scale, scale});
+        spriteSheet.setPosition({position.x, position.y - arc});
+        spriteSheet.setRotation(sf::degrees(baseAngle - tilt));
+        spriteSheet.setScale({scale, scale});
 
         return true;
     }
@@ -56,15 +56,15 @@ bool Football::tickMoving(const float deltaTime) {
     const float spinAngle = 460.f * progress;
     const float finalAngle = baseAngle + spinAngle;
 
-    shape.setPosition({bouncePosition.x, bouncePosition.y - bounceProg});
-    shape.setRotation(sf::degrees(finalAngle * (1.f - progress)));
-    shape.setScale({1.f, 1.f});
+    spriteSheet.setPosition({bouncePosition.x, bouncePosition.y - bounceProg});
+    spriteSheet.setRotation(sf::degrees(finalAngle * (1.f - progress)));
+    spriteSheet.setScale({1.f, 1.f});
 
     return progress < 1.f;
 }
 
 void Football::toss(const sf::Vector2f start, const sf::Vector2f end, const bool bullet) {
-    shape.setPosition(start);
+    spriteSheet.setPosition(start);
     target.setPosition(end - sf::Vector2f{1.5f, 1.5f});
     target.setOutlineColor(sf::Color::Yellow);
 
@@ -81,9 +81,9 @@ void Football::toss(const sf::Vector2f start, const sf::Vector2f end, const bool
     bounce.bouncing = false;
     bounce.bounceElapsed = 0.f;
 
-    shape.setRotation(sf::degrees(baseAngle));
+    spriteSheet.setRotation(sf::degrees(baseAngle));
 }
 
 bool Football::collides(const sf::Vector2f point) const {
-    return shape.getGlobalBounds().contains(point);
+    return spriteSheet.collides(point);
 }

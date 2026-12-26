@@ -19,10 +19,10 @@ class PlayerDebug : public DebugInstance {
 
   private:
     void speedTest();
-    void speedTestRender(sf::RenderTarget &target) const;
+    void speedTestRender(sf::RenderTarget &target);
     void speedTestTick(float deltaTime);
     void movementTest();
-    void movementTestRender(sf::RenderTarget &target) const;
+    void movementTestRender(sf::RenderTarget &target);
     void movementTestTick(float deltaTime);
     bool running = false;
     Player player;

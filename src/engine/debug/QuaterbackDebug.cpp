@@ -9,6 +9,8 @@
 #include <imgui.h>
 #include "../../util/ImGuiHelper.h"
 
+QuaterbackDebug::QuaterbackDebug(DebugManager &manager, GameEngine &engine): DebugInstance(manager, engine), football(engine.getResources().getAtlas()) {}
+
 void QuaterbackDebug::renderMenu() {
     switch (manager.currentState()) {
         case DebugState::THROWING_TEST:
@@ -59,7 +61,7 @@ void QuaterbackDebug::throwTest() {
     engine.getSettings().view.xView = 650.f;
 }
 
-void QuaterbackDebug::throwTestRender(sf::RenderTarget &renderTarget) const {
+void QuaterbackDebug::throwTestRender(sf::RenderTarget &renderTarget) {
     player.render(renderTarget);
     football.render(renderTarget);
     if (engine.getInputHandler().dragDistance() != sf::Vector2f{}) throwPath.render(renderTarget);

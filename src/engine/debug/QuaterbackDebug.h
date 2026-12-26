@@ -16,7 +16,7 @@ template<typename T> std::string writeVector(sf::Vector2<T> vector2) {
 
 class QuaterbackDebug : public DebugInstance {
 public:
-    explicit QuaterbackDebug(DebugManager &manager, GameEngine &engine) : DebugInstance(manager, engine) {}
+    explicit QuaterbackDebug(DebugManager &manager, GameEngine &engine);
     void renderMenu() override;
     void renderComponents(sf::RenderTarget &target) override;
     void tick(float deltaTime) override;
@@ -24,7 +24,7 @@ public:
     void end() override;
 private:
     void throwTest();
-    void throwTestRender(sf::RenderTarget &renderTarget) const;
+    void throwTestRender(sf::RenderTarget &renderTarget);
     void throwTestTick(float deltaTime);
 
     Player player;

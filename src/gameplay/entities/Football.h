@@ -3,6 +3,8 @@
 //
 
 #pragma once
+#include "../../engine/resource/SpriteSheet.h"
+#include "../../engine/resource/TextureAtlas.h"
 #include "Entity.h"
 #include "SFML/Graphics/CircleShape.hpp"
 #include "SFML/Graphics/RectangleShape.hpp"
@@ -38,20 +40,23 @@ enum class Type {
 
 class Football : public Entity {
 public:
-    explicit Football(const Type type = Type::DEFAULT): type(type) {
+    explicit Football(TextureAtlas& atlas, const Type type = Type::DEFAULT): spriteSheet(atlas, "spritesheets/football.png", SpriteType::ANIMATED), type(type) {
+        sf::RectangleShape shape{{WIDTH, HEIGHT}};
         shape.setOrigin(shape.getGeometricCenter());
+        spriteSheet.setupSheet(std::make_unique<sf::RectangleShape>(shape));
+
         target.setFillColor(sf::Color::Transparent);
         target.setOutlineThickness(1.f);
     }
     void setPosition(sf::Vector2f) override;
     [[nodiscard]] sf::Vector2f getPosition() const override;
-    void render(sf::RenderTarget&) const override;
+    void render(sf::RenderTarget&) override;
     void tick(float deltaTime) override;
     bool tickMoving(float deltaTime);
     void toss(sf::Vector2f start, sf::Vector2f end, bool bullet);
     bool collides(sf::Vector2f point) const;
 private:
-    sf::RectangleShape shape{{WIDTH, HEIGHT}};
+    SpriteSheet spriteSheet;
     sf::CircleShape target{2};
     sf::Vector2f startPoint;
     sf::Vector2f endPoint;

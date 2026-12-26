@@ -5,7 +5,7 @@
 #include "ThrowPath.h"
 #include "Football.h"
 
-void ThrowPath::render(sf::RenderTarget &renderTarget) const {
+void ThrowPath::render(sf::RenderTarget &renderTarget) {
     for (const auto& dot : pathCircles) renderTarget.draw(*dot.shape);
 }
 

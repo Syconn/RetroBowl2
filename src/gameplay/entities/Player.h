@@ -87,7 +87,7 @@ public:
     Player();
     void setPosition(sf::Vector2f position) override;
     sf::Vector2f getPosition() const override;
-    void render(sf::RenderTarget& target) const override;
+    void render(sf::RenderTarget& target) override;
     void tick(float deltaTime) override;
     float getPlayerSpeed() const;
 
