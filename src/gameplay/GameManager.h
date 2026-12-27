@@ -6,7 +6,7 @@
 
 #include "../engine/font/BitmapFont.h"
 #include "../hud/GameHUD.h"
-#include "../util/Settings.h"
+#include "../util/Configuration.h"
 
 inline std::string getTimerStr(const float time) {
     const int totalSeconds = static_cast<int>(time);
@@ -21,7 +21,7 @@ inline std::string getTimerStr(const float time) {
 
 class GameManager {
   public:
-    explicit GameManager(Settings &settings);
+    explicit GameManager(Configuration &settings);
     void startTimer();
     void endTimer();
     void tick(float deltaTime);
@@ -40,5 +40,5 @@ class GameManager {
     BitmapFont font;
     GameHUD hud;
     std::string debugText;
-    Settings &settings;
+    Configuration &settings;
 };

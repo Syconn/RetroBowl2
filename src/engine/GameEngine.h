@@ -9,7 +9,7 @@
 #include <SFML/Graphics.hpp>
 
 #include "../gameplay/GameManager.h"
-#include "../util/Settings.h"
+#include "../util/Configuration.h"
 #include "RenderEngine.h"
 #include "debug/DebugManager.h"
 #include "resource/ResourceManager.h"
@@ -32,8 +32,10 @@ class GameEngine {
     GameEngine();
     void run();
     GameManager& getManager();
+    Preferences& getPreferences();
+    Debug& getDebug();
+    Configuration& getConfiguration();
     InputHandler& getInputHandler();
-    Settings& getSettings();
     RenderEngine& getRenderer();
     ResourceManager& getResources();
 
@@ -42,9 +44,12 @@ class GameEngine {
     void tick(float deltaTime);
     void render();
 
+    Preferences preferences;
+    Debug debug;
+    Configuration configuration;
+
     ResourceManager resourceManager;
     sf::RenderWindow window;
-    Settings settings;
     RenderEngine renderer;
     DebugManager debugger;
     GameManager gameManager;

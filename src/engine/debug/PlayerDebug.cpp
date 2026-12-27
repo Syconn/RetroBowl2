@@ -11,7 +11,7 @@ void PlayerDebug::renderMenu() {
     switch (manager.currentState()) {
         case DebugState::PLAYER_SPEED_TEST:
             if (ImGui::Button("Start Test")) speedTest();
-            ImGui::InputFloat("Speed", &engine.getSettings().debug.speed, 0.5f, 5.f, "%.1f");
+            ImGui::InputFloat("Speed", &engine.getDebug().speed, 0.5f, 5.f, "%.1f");
             break;
         case DebugState::PLAYER_MOVEMENT_TEST:
             if (ImGui::Button("Start Test")) movementTest();
@@ -65,7 +65,7 @@ void PlayerDebug::end() {
 void PlayerDebug::speedTest() {
     player.setPosition({650.f, 150.f});
     engine.getManager().startTimer();
-    engine.getSettings().view.xView = 650.f;
+    engine.getConfiguration().xView = 650.f;
 }
 
 void PlayerDebug::speedTestRender(sf::RenderTarget& target) {
@@ -74,12 +74,12 @@ void PlayerDebug::speedTestRender(sf::RenderTarget& target) {
 
 void PlayerDebug::speedTestTick(const float deltaTime) { // Lol its 211 / time
     if (const auto pos = player.getPosition(); pos.x <= 650.f - 200.f - 11.f) engine.getManager().endTimer();
-    else player.setPosition({pos.x - engine.getSettings().debug.speed * deltaTime, pos.y});
+    else player.setPosition({pos.x - engine.getDebug().speed * deltaTime, pos.y});
 }
 
 void PlayerDebug::movementTest() {
     player.setPosition({1150.f, 150.f});
-    engine.getSettings().view.xView = 1150.f;
+    engine.getConfiguration().xView = 1150.f;
     running = true;
     engine.getManager().startTimer();
 }
@@ -103,5 +103,5 @@ void PlayerDebug::movementTestTick(const float deltaTime) {
     }
 
     player.setPosition(updatePosition);
-    engine.getSettings().view.xView = updatePosition.x;
+    engine.getConfiguration().xView = updatePosition.x;
 }
