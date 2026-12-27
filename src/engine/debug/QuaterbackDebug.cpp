@@ -14,7 +14,7 @@ QuaterbackDebug::QuaterbackDebug(DebugManager &manager, GameEngine &engine): Deb
 void QuaterbackDebug::renderMenu() {
     switch (manager.currentState()) {
         case DebugState::THROWING_TEST:
-            ImGui::InputFloat("Throw Drag Scalar", &engine.getPreferences().throwScalar, 0.5f, 1.f, "%.1f");
+            if (ImGui::InputFloat("Throw Drag Scalar", &engine.getPreferences().throwScalar, 0.5f, 1.f, "%.1f")) engine.getPreferences().dirty = true;
             StarRating("Speed Rating", player.getAttributes().strength);
             StarRating("Accuracy Rating", player.getAttributes().special);
             break;

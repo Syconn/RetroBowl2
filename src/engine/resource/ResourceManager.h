@@ -3,18 +3,17 @@
 //
 
 #pragma once
-#include "../../util/Configuration.h"
 #include "DataManager.h"
+#include "SaveSystem.h"
 #include "TextureAtlas.h"
 
 class ResourceManager {
 public:
-    ResourceManager(): data(*this) {}
-    DataManager& getData();
+    explicit ResourceManager(Preferences& preferences): data(*this), save(preferences) {}
+    void tick() const;
     TextureAtlas& getAtlas();
 private:
     TextureAtlas atlas;
     DataManager data;
-    Debug debug;
-    
+    SaveSystem save;
 };

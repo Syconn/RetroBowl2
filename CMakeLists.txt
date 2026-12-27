@@ -85,6 +85,8 @@ add_executable(main
         src/engine/resource/TextureAtlas.h
         src/engine/resource/SpriteSheet.cpp
         src/engine/resource/SpriteSheet.h
+        src/engine/resource/SaveSystem.cpp
+        src/engine/resource/SaveSystem.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

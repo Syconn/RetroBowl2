@@ -4,8 +4,8 @@
 
 #include "ResourceManager.h"
 
-DataManager &ResourceManager::getData() {
-    return data;
+void ResourceManager::tick() const {
+    save.tick();
 }
 
 TextureAtlas &ResourceManager::getAtlas() {
