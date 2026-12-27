@@ -3,9 +3,9 @@
 //
 
 #pragma once
+#include "../TextureAtlas.h"
 #include "SFML/Graphics/RenderTarget.hpp"
 #include "SFML/Graphics/Shape.hpp"
-#include "TextureAtlas.h"
 
 #include <string>
 

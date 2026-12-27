@@ -3,8 +3,8 @@
 //
 
 #pragma once
-#include "../../engine/resource/SpriteSheet.h"
 #include "../../engine/resource/TextureAtlas.h"
+#include "../../engine/resource/textures/SpriteSheet.h"
 #include "Entity.h"
 #include "SFML/Graphics/CircleShape.hpp"
 #include "SFML/Graphics/RectangleShape.hpp"

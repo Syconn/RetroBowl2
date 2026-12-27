@@ -83,8 +83,8 @@ add_executable(main
         src/engine/resource/ResourceManager.h
         src/engine/resource/TextureAtlas.cpp
         src/engine/resource/TextureAtlas.h
-        src/engine/resource/SpriteSheet.cpp
-        src/engine/resource/SpriteSheet.h
+        src/engine/resource/textures/SpriteSheet.cpp
+        src/engine/resource/textures/SpriteSheet.h
         src/engine/resource/SaveSystem.cpp
         src/engine/resource/SaveSystem.h
 )
