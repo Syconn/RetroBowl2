@@ -3,6 +3,7 @@
 //
 
 #pragma once
+#include "../../util/Configuration.h"
 #include "DataManager.h"
 #include "TextureAtlas.h"
 
@@ -14,4 +15,6 @@ public:
 private:
     TextureAtlas atlas;
     DataManager data;
+    Debug debug;
+    
 };

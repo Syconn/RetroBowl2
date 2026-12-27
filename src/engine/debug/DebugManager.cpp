@@ -16,7 +16,7 @@ void DebugManager::renderDebugMenu() {
 
     ImGui::Begin("Debug Options");
 
-    ImGui::SliderFloat("Camera X", &engine.getSettings().view.xView, engine.getSettings().view.xViewMin, engine.getSettings().view.xViewMax);
+    ImGui::SliderFloat("Camera X", &engine.getConfiguration().xView, engine.getConfiguration().xViewMin, engine.getConfiguration().xViewMax);
     if (EnumDropdown("Debug State", debugState, DEBUG_STATE_NAMES, IM_ARRAYSIZE(DEBUG_STATE_NAMES))) for (const auto & instance : instances) instance->start();
 
     for (const auto & instance : instances) instance->renderMenu();

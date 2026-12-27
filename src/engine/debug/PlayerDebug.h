@@ -6,7 +6,7 @@
 #include "../../gameplay/entities/Player.h"
 #include "DebugInstance.h"
 
-struct Settings;
+struct Configuration;
 
 class PlayerDebug : public DebugInstance {
   public:

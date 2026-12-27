@@ -3,7 +3,7 @@
 //
 
 #pragma once
-#include "../util/Settings.h"
+#include "../util/Configuration.h"
 #include <SFML/Graphics.hpp>
 
 inline constexpr float VIEW_WIDTH = 475.f, VIEW_HEIGHT = 230.f, Y_VIEW = 150.f;
@@ -21,5 +21,5 @@ class RenderEngine {
     sf::View gameView;
     sf::Sprite background;
     sf::RenderWindow &window;
-    Settings &settings;
+    Configuration &configuration;
 };

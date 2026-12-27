@@ -8,20 +8,20 @@
 
 #include <algorithm>
 
-RenderEngine::RenderEngine(GameEngine& engine, sf::RenderWindow& window): background(engine.getResources().getAtlas().getTexture("field.png")), window(window), settings(engine.getSettings()) {
+RenderEngine::RenderEngine(GameEngine& engine, sf::RenderWindow& window): background(engine.getResources().getAtlas().getTexture("field.png")), window(window), configuration(engine.getConfiguration()) {
     gameView.setSize({VIEW_WIDTH, VIEW_HEIGHT});
-    gameView.setCenter({settings.view.xView, Y_VIEW});
+    gameView.setCenter({configuration.xView, Y_VIEW});
     window.setView(gameView);
 }
 
 void RenderEngine::updateCamera() {
-    sf::Vector2f view = {settings.view.xView, Y_VIEW};
-    view.x = std::clamp(view.x, settings.view.xViewMin, settings.view.xViewMax);
+    sf::Vector2f view = {configuration.xView, Y_VIEW};
+    view.x = std::clamp(view.x, configuration.xViewMin, configuration.xViewMax);
     gameView.setCenter(view);
 }
 
 void RenderEngine::render() {
-    if (gameView.getCenter().x != settings.view.xView) updateCamera();
+    if (gameView.getCenter().x != configuration.xView) updateCamera();
     window.setView(gameView);
     window.draw(background);
 }

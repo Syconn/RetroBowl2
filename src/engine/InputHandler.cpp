@@ -14,12 +14,12 @@ void InputHandler::handleEvents(const sf::Event &event) {
         }
         if (mouseButtonPressed->button == mouse_handler.toggleThrow && !mouse_handler.toggleThrowButtonDown) {
             mouse_handler.toggleThrowButtonDown = true;
-            engine.getSettings().bulletPass = !engine.getSettings().bulletPass;
+            engine.getConfiguration().bulletPass = !engine.getConfiguration().bulletPass;
         }
     } else if (const auto *mouseButtonReleased = event.getIf<sf::Event::MouseButtonReleased>()) {
         if (mouseButtonReleased->button == mouse_handler.snapOrThrow) {
             if (mouse_handler.releaseCallback) {
-                mouse_handler.releaseCallback(dragDistance() * engine.getSettings().preferences.throwScalar);
+                mouse_handler.releaseCallback(dragDistance() * engine.getPreferences().throwScalar);
                 mouse_handler.releaseCallback = nullptr;
             }
             mouse_handler.throwButtonDown = false;

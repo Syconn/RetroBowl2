@@ -4,7 +4,7 @@
 
 #include "GameManager.h"
 
-GameManager::GameManager(Settings &settings): hud(font, *this), settings(settings) {
+GameManager::GameManager(Configuration &settings): hud(font, *this), settings(settings) {
     if (!font.loadFromFile("resources/fonts/retro_font.fnt")) throw std::runtime_error("Failed to load bitmap fonts");
 }
 

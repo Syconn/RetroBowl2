@@ -14,7 +14,7 @@ QuaterbackDebug::QuaterbackDebug(DebugManager &manager, GameEngine &engine): Deb
 void QuaterbackDebug::renderMenu() {
     switch (manager.currentState()) {
         case DebugState::THROWING_TEST:
-            ImGui::InputFloat("Throw Drag Scalar", &engine.getSettings().preferences.throwScalar, 0.5f, 1.f, "%.1f");
+            ImGui::InputFloat("Throw Drag Scalar", &engine.getPreferences().throwScalar, 0.5f, 1.f, "%.1f");
             StarRating("Speed Rating", player.getAttributes().strength);
             StarRating("Accuracy Rating", player.getAttributes().special);
             break;
@@ -58,7 +58,7 @@ void QuaterbackDebug::end() {
 void QuaterbackDebug::throwTest() {
     constexpr sf::Vector2f initialPos = {750.f, 150.f};
     player.setPosition(initialPos);
-    engine.getSettings().view.xView = 650.f;
+    engine.getConfiguration().xView = 650.f;
 }
 
 void QuaterbackDebug::throwTestRender(sf::RenderTarget &renderTarget) {
@@ -70,12 +70,12 @@ void QuaterbackDebug::throwTestRender(sf::RenderTarget &renderTarget) {
 void QuaterbackDebug::throwTestTick(const float deltaTime) { // TODO look at Gemini stamina System
     if (const auto dragDist = engine.getInputHandler().dragDistance(); dragDist != sf::Vector2f{}) {
         const auto fixedThrowVector = [&](const sf::Vector2f drag){
-            return drag.normalized() * std::min(getThrowDistance(player.getAttributes().strength, engine.getSettings().bulletPass), drag.length());
+            return drag.normalized() * std::min(getThrowDistance(player.getAttributes().strength, engine.getConfiguration().bulletPass), drag.length());
         };
 
-        throwPath.setup(player.getPosition(), player.getPosition() - fixedThrowVector(dragDist * engine.getSettings().preferences.throwScalar), player.getAttributes().special, engine.getSettings().bulletPass);
+        throwPath.setup(player.getPosition(), player.getPosition() - fixedThrowVector(dragDist * engine.getPreferences().throwScalar), player.getAttributes().special, engine.getConfiguration().bulletPass);
         engine.getInputHandler().registerReleaseCallback([this, fixedThrowVector] (const sf::Vector2f drag) {
-            football.toss(player.getPosition(), player.getPosition() - fixedThrowVector(drag), engine.getSettings().bulletPass);
+            football.toss(player.getPosition(), player.getPosition() - fixedThrowVector(drag), engine.getConfiguration().bulletPass);
             engine.getManager().startTimer();
         });
     }
