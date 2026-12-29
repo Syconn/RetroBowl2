@@ -85,8 +85,8 @@ constexpr float getThrowDistance(const unsigned strength, const bool bullet) {
 class Player : public Entity {
 public:
     Player();
-    void setPosition(sf::Vector2f position) override;
-    sf::Vector2f getPosition() const override;
+    void setPosition(sf::Vector2f position);
+    sf::Vector2f getPosition() const;
     void render(sf::RenderTarget& target) override;
     void tick(float deltaTime) override;
     float getPlayerSpeed() const;

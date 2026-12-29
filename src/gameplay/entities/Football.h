@@ -48,8 +48,6 @@ public:
         target.setFillColor(sf::Color::Transparent);
         target.setOutlineThickness(1.f);
     }
-    void setPosition(sf::Vector2f) override;
-    [[nodiscard]] sf::Vector2f getPosition() const override;
     void render(sf::RenderTarget&) override;
     void tick(float deltaTime) override;
     bool tickMoving(float deltaTime);

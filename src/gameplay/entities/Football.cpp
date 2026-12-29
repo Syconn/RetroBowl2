@@ -4,14 +4,6 @@
 
 #include "Football.h"
 
-void Football::setPosition(const sf::Vector2f position) {
-    spriteSheet.setPosition(position);
-}
-
-sf::Vector2f Football::getPosition() const {
-    return spriteSheet.getPosition();
-}
-
 void Football::render(sf::RenderTarget &renderTarget) {
     renderTarget.draw(target);
     spriteSheet.render(renderTarget);

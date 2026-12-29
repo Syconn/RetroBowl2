@@ -22,8 +22,6 @@ struct PathDot {
 class ThrowPath : public Entity {
 public:
     ThrowPath(): gen(rd()) {}
-    void setPosition(sf::Vector2f) override {}
-    [[nodiscard]] sf::Vector2f getPosition() const override { return sf::Vector2f{}; }
     void render(sf::RenderTarget& renderTarget) override;
     void tick(float deltaTime) override;
     void setup(sf::Vector2f, sf::Vector2f, unsigned strength, bool isBullet);
