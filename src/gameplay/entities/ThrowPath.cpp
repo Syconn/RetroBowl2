@@ -21,7 +21,7 @@ void ThrowPath::tick(const float deltaTime) {
     }
 }
 
-void ThrowPath::setup(const sf::Vector2f start, const sf::Vector2f end, const unsigned strength, const bool isBullet) {
+void ThrowPath::setup(const sf::Vector2f start, const sf::Vector2f end, const unsigned accuracy, const bool isBullet) {
     if (startPoint == start && endPoint == end && bullet == isBullet) return;
 
     pathCircles.clear();
@@ -32,7 +32,7 @@ void ThrowPath::setup(const sf::Vector2f start, const sf::Vector2f end, const un
     const sf::Vector2f direction = end - start;
     const float distance = std::sqrt(direction.x * direction.x + direction.y * direction.y);
     const float spacing = SPACING + distance * 0.1f;
-    const float accuracyScalar = 1.f / 3.f + (static_cast<float>(strength) - 1.f) / 9.f * (1.f / 2.f);
+    const float accuracyScalar = 0.4f + (static_cast<float>(accuracy) - 1.f) / 9.f * 0.6f;
     const float arcHeight = 10.f * distance / static_cast<float>(isBullet ? BULLET_ARC : THROW_ARC);
     const int dotCount = std::max(1, static_cast<int>(distance / spacing));
     const int visibleDots = std::max(1, static_cast<int>(static_cast<float>(dotCount) * accuracyScalar));

@@ -22,9 +22,9 @@ struct PathDot {
 class ThrowPath : public Entity {
 public:
     ThrowPath(): gen(rd()) {}
-    void render(sf::RenderTarget& renderTarget) override;
-    void tick(float deltaTime) override;
-    void setup(sf::Vector2f, sf::Vector2f, unsigned strength, bool isBullet);
+    void render(sf::RenderTarget&) override;
+    void tick(float) override;
+    void setup(sf::Vector2f, sf::Vector2f, unsigned, bool);
 private:
     sf::Vector2f startPoint;
     sf::Vector2f endPoint;
