@@ -26,7 +26,7 @@ class RenderEngine {
   public:
     explicit RenderEngine(GameEngine&);
     void updateCamera();
-    void render();
+    void render(float);
     sf::Vector2f mapPixelToWorld(sf::Vector2i pixel) const;
     sf::RenderWindow& getWindow();
 

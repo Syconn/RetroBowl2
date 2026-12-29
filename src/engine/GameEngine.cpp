@@ -11,12 +11,13 @@ void GameEngine::run() {
     if (!ImGui::SFML::Init(renderer.getWindow())) return;
 
     while (renderer.getWindow().isOpen()) {
+        sf::Clock shaderClock;
         const auto deltaTime = clock.restart();
 
         ImGui::SFML::Update(renderer.getWindow(), deltaTime);
         processEvents();
         tick(deltaTime.asSeconds());
-        renderer.render();
+        renderer.render(shaderClock.getElapsedTime().asSeconds());
     }
 
     ImGui::SFML::Shutdown();
@@ -38,11 +39,8 @@ void GameEngine::tick(const float deltaTime) {
 
 void GameEngine::render(sf::RenderTarget& target) {
     debugger.renderDebugComponents(target);
-    gameManager.renderWindow(renderer.getWindow());
-
     target.resetGLStates();
     debugger.renderDebugMenu();
-    ImGui::SFML::Render(target);
 }
 
 GameManager &GameEngine::getManager() {

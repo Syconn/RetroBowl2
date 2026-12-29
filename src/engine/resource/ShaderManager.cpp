@@ -12,8 +12,14 @@ ShaderManager::ShaderManager(ResourceManager &manager): manager(manager) {
     }
 }
 
-void ShaderManager::crtShader() {
-
+sf::RenderStates ShaderManager::crtShader(const sf::Glsl::Vec2 resolution, const float elapsedTime, const float intensity) {
+    sf::Shader & shader = getShader("crt");
+    shader.setUniform("resolution", resolution);
+    shader.setUniform("time", elapsedTime);
+    shader.setUniform("intensity", intensity);
+    sf::RenderStates states;
+    states.shader = &shader;
+    return states;
 }
 
 sf::Shader &ShaderManager::getShader(const std::string &id) {

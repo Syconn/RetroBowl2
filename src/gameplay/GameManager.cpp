@@ -21,9 +21,9 @@ void GameManager::tick(const float deltaTime) {
     if (timerRunning) time += deltaTime;
 }
 
-void GameManager::renderWindow(sf::RenderWindow& window) {
-    window.setView(window.getDefaultView());
-    hud.render(window);
+void GameManager::render(sf::RenderTarget& target) {
+    target.setView(target.getDefaultView());
+    hud.render(target);
 }
 
 void GameManager::setDebugText(const std::string &text) {

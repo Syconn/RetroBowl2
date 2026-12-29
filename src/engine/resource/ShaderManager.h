@@ -3,6 +3,7 @@
 //
 
 #pragma once
+#include "SFML/Graphics/RenderStates.hpp"
 #include "SFML/Graphics/Shader.hpp"
 #include <filesystem>
 #include <vector>
@@ -23,7 +24,7 @@ class ShaderManager {
 public:
     explicit ShaderManager(ResourceManager &manager);
     sf::Shader& getShader(const std::string& id);
-    void crtShader();
+    sf::RenderStates crtShader(sf::Glsl::Vec2, float, float);
 
 private:
     ResourceManager &manager;

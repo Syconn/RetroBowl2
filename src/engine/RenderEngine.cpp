@@ -4,12 +4,13 @@
 
 #include "RenderEngine.h"
 #include "GameEngine.h"
+#include "imgui-SFML.h"
+
 #include <algorithm>
 
 RenderEngine::RenderEngine(GameEngine& engine): engine(engine), window(sf::VideoMode(GetWindowSize()), "Retro Bowl 2"), background(engine.getResources().getAtlas().getTexture("field.png")) {
     window.setVerticalSyncEnabled(true);
-    const sf::Image icon("resources/assets/icon.png");
-    window.setIcon(icon);
+    window.setIcon(sf::Image{"resources/assets/icon.png"});
 
     gameView.setSize({VIEW_WIDTH, VIEW_HEIGHT});
     gameView.setCenter({engine.getConfiguration().xView, Y_VIEW});
@@ -24,22 +25,23 @@ void RenderEngine::updateCamera() {
     gameView.setCenter(view);
 }
 
-void RenderEngine::render() {
+void RenderEngine::render(const float elapsedTime) {
     if (gameView.getCenter().x != engine.getConfiguration().xView) updateCamera();
+    window.clear(sf::Color::Black);
+    window.setView(window.getDefaultView());
 
-    gameTexture.clear(sf::Color::Black);
+    gameTexture.clear(sf::Color::Transparent);
     gameTexture.setView(gameView);
 
     gameTexture.draw(background);
     engine.render(gameTexture);
+    engine.getManager().render(gameTexture);
     gameTexture.display();
 
-    window.clear(sf::Color::Black);
-    window.setView(window.getDefaultView());
+    if (engine.getPreferences().crtEffect) window.draw(sf::Sprite{gameTexture.getTexture()}, engine.getResources().getShaders().crtShader({VIEW_WIDTH, VIEW_HEIGHT}, elapsedTime, 0.5f));
+    else window.draw(sf::Sprite{gameTexture.getTexture()});
 
-
-
-    window.draw(sf::Sprite{gameTexture.getTexture()});
+    ImGui::SFML::Render(window);
     window.display();
 }
 

@@ -21,12 +21,12 @@ inline std::string getTimerStr(const float time) {
 
 class GameManager {
   public:
-    explicit GameManager(Configuration &settings);
+    explicit GameManager(Configuration&);
     void startTimer();
     void endTimer();
-    void tick(float deltaTime);
-    void renderWindow(sf::RenderWindow &window);
-    void setDebugText(const std::string &text);
+    void tick(float);
+    void render(sf::RenderTarget&);
+    void setDebugText(const std::string&);
     void resetDebugText();
     std::string leftText();
     std::string centerText() const;

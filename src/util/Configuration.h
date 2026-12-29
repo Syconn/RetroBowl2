@@ -11,6 +11,7 @@ struct Debug {
 struct Preferences {
     bool dirty = false;
     float throwScalar = 2.f;
+    bool crtEffect = false;
 };
 
 struct Configuration {

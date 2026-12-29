@@ -10,7 +10,7 @@ class GameManager;
 class GameHUD {
   public:
     explicit GameHUD(BitmapFont& font, GameManager& manager) : font(font), manager(manager) {}
-    void render(sf::RenderWindow &window);
+    void render(sf::RenderTarget&);
 
   private:
     float barHeight = 40.f;

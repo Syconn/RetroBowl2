@@ -12,14 +12,16 @@ namespace fs = std::filesystem;
 
 inline nlohmann::json preferenceToJson(const Preferences& p) {
     return  {
-        {"throwScalar", p.throwScalar}
+        {"throwScalar", p.throwScalar},
+        {"crtEffect", p.crtEffect}
     };
 }
 
 inline Preferences jsonToPreference(const nlohmann::json & json) {
     return {
         false,
-        json.value("throwScalar", 2.f)
+        json.value("throwScalar", 2.f),
+        json.value("crtEffect", false)
     };
 }
 
