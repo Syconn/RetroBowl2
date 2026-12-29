@@ -6,6 +6,7 @@
 #include "../../engine/resource/TextureAtlas.h"
 #include "../../engine/resource/textures/SpriteSheet.h"
 #include "Entity.h"
+#include "FootballTrail.h"
 #include "SFML/Graphics/CircleShape.hpp"
 #include "SFML/Graphics/RectangleShape.hpp"
 
@@ -58,8 +59,10 @@ private:
     sf::CircleShape target{2};
     sf::Vector2f startPoint;
     sf::Vector2f endPoint;
+    FootballTrail trail;
     Bounce bounce;
     Type type;
+
     bool isBullet{};
     float baseAngle{};
     float elapsed{};

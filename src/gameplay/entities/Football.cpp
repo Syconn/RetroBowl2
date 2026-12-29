@@ -5,6 +5,7 @@
 #include "Football.h"
 
 void Football::render(sf::RenderTarget &renderTarget) {
+    trail.render(renderTarget);
     renderTarget.draw(target);
     spriteSheet.render(renderTarget);
 }
@@ -25,17 +26,21 @@ bool Football::tickMoving(const float deltaTime) {
         const float arc = 4.f * arcHeight * progress * (1.f - progress);
         const float arcSlope = 4.f * arcHeight * (2.f * progress - 1.f);
         const float tilt = std::atan(arcSlope / direction.length()) * 180.f / 3.14159265f;
-        const float scale = 1.f + 0.65f * (arc / arcHeight);
+        const float scale = arcHeight > 0.f ? 1.f + 0.65f * (arc / arcHeight) : 1.f;
 
         spriteSheet.setPosition({position.x, position.y - arc});
         spriteSheet.setRotation(sf::degrees(baseAngle - tilt));
         spriteSheet.setScale({scale, scale});
 
         spriteSheet.tick(deltaTime);
+
+        trail.tick(deltaTime);
+        trail.update(spriteSheet.getPosition(), deltaTime);
         return true;
     }
 
     target.setOutlineColor(sf::Color::Red);
+    trail.clear();
     bounce.bouncing = true;
     bounce.bounceElapsed += deltaTime;
 
@@ -57,6 +62,12 @@ bool Football::tickMoving(const float deltaTime) {
 }
 
 void Football::toss(const sf::Vector2f start, const sf::Vector2f end, const bool bullet) {
+    const float dist = (end - start).length();
+    const float normalStrength = std::clamp(dist / 300.f, 0.f, 0.5f);
+    const float strength = bullet ? 1.f : normalStrength;
+    trail.setStrength(strength);
+    trail.clear();
+
     spriteSheet.setPosition(start);
     target.setPosition(end - sf::Vector2f{1.5f, 1.5f});
     target.setOutlineColor(sf::Color::Yellow);

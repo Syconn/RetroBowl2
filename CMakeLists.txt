@@ -89,6 +89,9 @@ add_executable(main
         src/engine/resource/SaveSystem.h
         src/engine/resource/ShaderManager.cpp
         src/engine/resource/ShaderManager.h
+        src/gameplay/entities/FootballTrail.h
+        src/gameplay/entities/FootballTrail.cpp
+        src/gameplay/entities/FootballTrail.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)
