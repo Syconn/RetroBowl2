@@ -7,7 +7,7 @@
 void SpriteSheet::setupSheet(std::unique_ptr<sf::Shape> sprite) {
     shape = std::move(sprite);
     shape->setTexture(&texture);
-    shape->setTextureRect(getFrame(sheet));
+    shape->setTextureRect(getFrame(sheet, state));
 }
 
 void SpriteSheet::render(sf::RenderTarget &target) const {
@@ -17,14 +17,15 @@ void SpriteSheet::render(sf::RenderTarget &target) const {
 void SpriteSheet::tick(const float deltaTime) {
     if (type != SpriteType::ANIMATED) return;
 
+    const Animation anim = sheet.animations.at(state);
     sheet.frameTimer += deltaTime;
-    while (sheet.frameTimer >= sheet.animation.frameTime) {
-        sheet.frameTimer -= sheet.animation.frameTime;
+    while (sheet.frameTimer >= anim.frameTime) {
+        sheet.frameTimer -= anim.frameTime;
         sheet.frame++;
-        if (sheet.frame >= sheet.animation.frames) sheet.frame = 0;
+        if (sheet.frame >= anim.frames) sheet.frame = 0;
     }
 
-    shape->setTextureRect(getFrame(sheet));
+    shape->setTextureRect(getFrame(sheet, state));
 }
 
 void SpriteSheet::setPosition(const sf::Vector2f pos) const {

@@ -3,17 +3,15 @@
 //
 
 #include "TextureAtlas.h"
-
 #include "SFML/System/Exception.hpp"
-
 #include <iostream>
 
-void TextureAtlas::loadTexture(const nlohmann::json& json) {
-    if (const std::string type = json.at("type").get<std::string>(); type == "texture") loadSprite(json);
-    else if (type == "spriteSheet") loadSpriteSheet(json);
+void TextureAtlas::load(const nlohmann::json& json) {
+    if (const std::string type = json.at("type").get<std::string>(); type == "texture") loadTexture(json);
+    else if (type == "sprite") loadSprite(json);
 }
 
-void TextureAtlas::loadSprite(const nlohmann::json & json) {
+void TextureAtlas::loadTexture(const nlohmann::json & json) {
     const auto sprite = json.get<Sprite>();
     const auto path = loadTexturePath(sprite);
 
@@ -28,7 +26,7 @@ void TextureAtlas::loadSprite(const nlohmann::json & json) {
     }
 }
 
-void TextureAtlas::loadSpriteSheet(const nlohmann::json & json) {
+void TextureAtlas::loadSprite(const nlohmann::json & json) {
     const auto sprite = json.get<SpriteSheetData>();
     const auto path = loadTexturePath(sprite);
 

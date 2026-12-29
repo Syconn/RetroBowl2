@@ -18,8 +18,7 @@ void DataManager::handleData(const nlohmann::json& json) const {
     switch (loadType(json)) {
         case DataType::TEXTURE:
         case DataType::SPRITE:
-        case DataType::SPRITE_SHEET:
-            manager.getAtlas().loadTexture(json);
+            manager.getAtlas().load(json);
             break;
         default: break;
     }

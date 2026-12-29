@@ -1,18 +1,11 @@
 {
-  "type": "spriteSheet",
+  "type": "sprite",
   "texture": "spritesheets/football.png",
-  "start": {
-    "x": 0,
-    "y": 0
-  },
-  "size": {
-    "x": 6,
-    "y": 3
-  },
-  "animation": {
-    "frameTime": 0.05,
-    "frames": 4,
-    "gap": 0,
-    "vertical": true
+  "animations": {
+    "": {
+      "size": [6, 3],
+      "frameTime": 0.05,
+      "frames": 4
+    }
   }
 }

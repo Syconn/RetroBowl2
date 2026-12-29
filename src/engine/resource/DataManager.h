@@ -11,24 +11,24 @@
 namespace fs = std::filesystem;
 
 enum class DataType {
-    Unknown = 0, TEXTURE, SPRITE, SPRITE_SHEET
+    UNKNOWN,
+    TEXTURE,
+    SPRITE
 };
 
 NLOHMANN_JSON_SERIALIZE_ENUM(DataType, {
-    {DataType::Unknown, nullptr},
+    {DataType::UNKNOWN, nullptr},
     {DataType::TEXTURE, "texture"},
-    {DataType::SPRITE, "sprite"},
-    {DataType::SPRITE_SHEET, "spriteSheet"}
+    {DataType::SPRITE, "sprite"}
 })
 
 inline DataType loadType(const nlohmann::json& data) {
-    return data.value("type", DataType::Unknown);
+    return data.value("type", DataType::UNKNOWN);
 }
 
 inline nlohmann::json loadJson(const fs::path &path) {
     std::ifstream file(path);
 
-    if (!file.is_open()) throw std::runtime_error("Failed to open JSON file: " + path.string());
     if (!file.is_open()) throw std::runtime_error("Failed to open JSON file: " + path.string());
 
     try {
