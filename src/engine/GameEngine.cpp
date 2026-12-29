@@ -5,35 +5,28 @@
 #include "GameEngine.h"
 #include "imgui-SFML.h"
 
-GameEngine::GameEngine(): window(sf::VideoMode(GetWindowSize()), "Retro Bowl 2"), renderer(*this, window), debugger(*this), gameManager(configuration), inputHandler(*this, window), resourceManager(preferences) {
-    window.setVerticalSyncEnabled(true);
-
-    const sf::Image icon("resources/assets/icon.png");
-    window.setIcon(icon);
-}
-
 void GameEngine::run() {
     sf::Clock clock;
 
-    if (!ImGui::SFML::Init(window)) return;
+    if (!ImGui::SFML::Init(renderer.getWindow())) return;
 
-    while (window.isOpen()) {
+    while (renderer.getWindow().isOpen()) {
         const auto deltaTime = clock.restart();
 
-        ImGui::SFML::Update(window, deltaTime);
+        ImGui::SFML::Update(renderer.getWindow(), deltaTime);
         processEvents();
         tick(deltaTime.asSeconds());
-        render();
+        renderer.render();
     }
 
     ImGui::SFML::Shutdown();
 }
 
 void GameEngine::processEvents() {
-    while (const auto event = window.pollEvent()) {
-        ImGui::SFML::ProcessEvent(window, *event);
+    while (const auto event = renderer.getWindow().pollEvent()) {
+        ImGui::SFML::ProcessEvent(renderer.getWindow(), *event);
         inputHandler.handleEvents(*event);
-        if (event->is<sf::Event::Closed>()) window.close();
+        if (event->is<sf::Event::Closed>()) renderer.getWindow().close();
     }
 }
 
@@ -43,18 +36,13 @@ void GameEngine::tick(const float deltaTime) {
     debugger.tick(deltaTime);
 }
 
-void GameEngine::render() {
-    window.clear(sf::Color::Black);
+void GameEngine::render(sf::RenderTarget& target) {
+    debugger.renderDebugComponents(target);
+    gameManager.renderWindow(renderer.getWindow());
 
-    renderer.render();
-    debugger.renderDebugComponents(window);
-    gameManager.render(window);
-
-    window.resetGLStates();
+    target.resetGLStates();
     debugger.renderDebugMenu();
-    ImGui::SFML::Render(window);
-
-    window.display();
+    ImGui::SFML::Render(target);
 }
 
 GameManager &GameEngine::getManager() {

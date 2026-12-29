@@ -31,7 +31,7 @@ void InputHandler::handleEvents(const sf::Event &event) {
 }
 
 bool InputHandler::userJukedUp() {
-    if (!window.hasFocus()) return false;
+    if (!engine.getRenderer().getWindow().hasFocus()) return false;
 
     if (bindings.jukeUpClicked) {
         if (!sf::Keyboard::isKeyPressed(bindings.jukeUp)) bindings.jukeUpClicked = false;
@@ -46,7 +46,7 @@ bool InputHandler::userJukedUp() {
 }
 
 bool InputHandler::userJukedDown() {
-    if (!window.hasFocus()) return false;
+    if (!engine.getRenderer().getWindow().hasFocus()) return false;
 
     if (bindings.jukeDownClicked) {
         if (!sf::Keyboard::isKeyPressed(bindings.jukeDown)) bindings.jukeDownClicked = false;

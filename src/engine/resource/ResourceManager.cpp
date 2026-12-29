@@ -8,6 +8,10 @@ void ResourceManager::tick() const {
     save.tick();
 }
 
+ShaderManager &ResourceManager::getShaders() {
+    return shaders;
+}
+
 TextureAtlas &ResourceManager::getAtlas() {
     return atlas;
 }

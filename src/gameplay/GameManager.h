@@ -25,7 +25,7 @@ class GameManager {
     void startTimer();
     void endTimer();
     void tick(float deltaTime);
-    void render(sf::RenderWindow &window);
+    void renderWindow(sf::RenderWindow &window);
     void setDebugText(const std::string &text);
     void resetDebugText();
     std::string leftText();

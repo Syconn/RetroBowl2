@@ -31,7 +31,7 @@ struct MouseHandler {
 
 class InputHandler {
 public:
-    explicit InputHandler(GameEngine& engine, sf::RenderWindow& window): engine(engine), window(window) {};
+    explicit InputHandler(GameEngine& engine) : engine(engine) {};
     void handleEvents(const sf::Event& event);
     bool userJukedUp();
     bool userJukedDown();
@@ -41,7 +41,6 @@ public:
 
 private:
     GameEngine& engine;
-    sf::RenderWindow& window;
     KeyBindings bindings;
     MouseHandler mouse_handler;
 };

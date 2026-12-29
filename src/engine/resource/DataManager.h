@@ -42,9 +42,9 @@ inline nlohmann::json loadJson(const fs::path &path) {
     }
 }
 
-inline std::vector<fs::path> getJsonFiles(const fs::path &dir) {
+inline std::vector<fs::path> getJsonFiles() {
     std::vector<fs::path> jsonFiles;
-    for (const auto &entry : fs::recursive_directory_iterator(dir)) {
+    for (const auto &entry : fs::recursive_directory_iterator("resources/data")) {
         if (entry.is_regular_file() && entry.path().extension() == ".json") jsonFiles.emplace_back(entry.path());
     }
     return jsonFiles;

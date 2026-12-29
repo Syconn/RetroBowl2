@@ -87,6 +87,8 @@ add_executable(main
         src/engine/resource/textures/SpriteSheet.h
         src/engine/resource/SaveSystem.cpp
         src/engine/resource/SaveSystem.h
+        src/engine/resource/ShaderManager.cpp
+        src/engine/resource/ShaderManager.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

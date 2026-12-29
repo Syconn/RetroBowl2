@@ -3,23 +3,37 @@
 //
 
 #pragma once
-#include "../util/Configuration.h"
 #include <SFML/Graphics.hpp>
 
 inline constexpr float VIEW_WIDTH = 475.f, VIEW_HEIGHT = 230.f, Y_VIEW = 150.f;
+
+inline sf::Vector2u GetWindowSize() {
+    const auto desktop = sf::VideoMode::getDesktopMode().size;
+    unsigned int width = 1920;
+    unsigned int height = 1080;
+
+    for (unsigned int divisor = 1; width > desktop.x || height > desktop.y; divisor++) {
+        width = 1920 / divisor;
+        height = 1080 / divisor;
+    }
+
+    return {width, height};
+}
 
 class GameEngine;
 
 class RenderEngine {
   public:
-    explicit RenderEngine(GameEngine&, sf::RenderWindow&);
+    explicit RenderEngine(GameEngine&);
     void updateCamera();
     void render();
     sf::Vector2f mapPixelToWorld(sf::Vector2i pixel) const;
+    sf::RenderWindow& getWindow();
 
   private:
+    GameEngine& engine;
+    sf::RenderWindow window;
     sf::View gameView;
     sf::Sprite background;
-    sf::RenderWindow &window;
-    Configuration &configuration;
+    sf::RenderTexture gameTexture;
 };

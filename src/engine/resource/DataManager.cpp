@@ -5,8 +5,10 @@
 #include "DataManager.h"
 #include "ResourceManager.h"
 
+namespace fs = std::filesystem;
+
 DataManager::DataManager(ResourceManager &manager) : manager(manager) {
-    const auto files = getJsonFiles("resources/data");
+    const auto files = getJsonFiles();
     for (const auto &f : files) {
         const auto json = loadJson(f);
         jsonFiles[f.generic_string()] = json;
