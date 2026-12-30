@@ -14,12 +14,6 @@
     "sock_lower": "#00FF00",
     "cleats": "#FFFF00"
   },
-  "uniform_key": [
-    "home",
-    "away",
-    "alt",
-    "rush"
-  ],
   "teams": {
     "Baltimore": {
       "home": {
@@ -721,7 +715,7 @@
         }
       }
     },
-    "Los Angeles C": {
+    "Los Angeles Chargers": {
       "home": {
         "row": 40,
         "colors": {
@@ -931,7 +925,7 @@
         }
       }
     },
-    "New York J": {
+    "New York Jets": {
       "home": {
         "row": 52,
         "colors": {
@@ -1631,7 +1625,7 @@
         }
       }
     },
-    "Los Angeles R": {
+    "Los Angeles Rams": {
       "home": {
         "row": 92,
         "colors": {
@@ -1841,7 +1835,7 @@
         }
       }
     },
-    "New York G": {
+    "New York Giants": {
       "home": {
         "row": 104,
         "colors": {

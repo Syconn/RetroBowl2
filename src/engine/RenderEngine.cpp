@@ -38,7 +38,7 @@ void RenderEngine::render(const float elapsedTime) {
     engine.getManager().render(gameTexture);
     gameTexture.display();
 
-    if (engine.getPreferences().crtEffect) window.draw(sf::Sprite{gameTexture.getTexture()}, engine.getResources().getShaders().crtShader({VIEW_WIDTH, VIEW_HEIGHT}, elapsedTime, 0.5f));
+    if (engine.getPreferences().crtEffect) window.draw(sf::Sprite{gameTexture.getTexture()}, engine.getResources().getShaders().crtShader({VIEW_WIDTH, VIEW_HEIGHT}, elapsedTime, engine.getPreferences().crtStrength));
     else window.draw(sf::Sprite{gameTexture.getTexture()});
 
     ImGui::SFML::Render(window);

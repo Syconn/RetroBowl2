@@ -1,0 +1,9 @@
+{
+  "type": "data",
+  "uniform_type": [
+    "home",
+    "away",
+    "alt",
+    "rush"
+  ]
+}

@@ -9,7 +9,7 @@
 #include <imgui.h>
 #include "../../util/ImGuiHelper.h"
 
-QuaterbackDebug::QuaterbackDebug(DebugManager &manager, GameEngine &engine): DebugInstance(manager, engine), football(engine.getResources().getAtlas()), player(engine.getResources().getShaders(), engine.getResources().getAtlas()) {}
+QuaterbackDebug::QuaterbackDebug(DebugManager &manager, GameEngine &engine): DebugInstance(manager, engine), player(engine.getResources()), football(engine.getResources().getAtlas()) {}
 
 void QuaterbackDebug::renderMenu() {
     switch (manager.currentState()) {
@@ -17,6 +17,7 @@ void QuaterbackDebug::renderMenu() {
             if (ImGui::InputFloat("Throw Drag Scalar", &engine.getPreferences().throwScalar, 0.5f, 1.f, "%.1f")) engine.getPreferences().dirty = true;
             StarRating("Strength Rating", player.getAttributes().strength);
             StarRating("Accuracy Rating", player.getAttributes().special);
+            if (ImGui::Button("Randomize Uniform")) player.randomUniform();
             break;
         default: break;
     }
@@ -55,7 +56,7 @@ void QuaterbackDebug::end() {
     }
 }
 
-void QuaterbackDebug::throwTest() {
+void QuaterbackDebug::throwTest() const {
     constexpr sf::Vector2f initialPos = {750.f, 150.f};
     player.setPosition(initialPos);
     engine.getConfiguration().xView = 650.f;
@@ -70,7 +71,7 @@ void QuaterbackDebug::throwTestRender(sf::RenderTarget &renderTarget) {
 void QuaterbackDebug::throwTestTick(const float deltaTime) { // TODO look at Gemini stamina System
     if (const auto dragDist = engine.getInputHandler().dragDistance(); dragDist != sf::Vector2f{}) {
         const auto fixedThrowVector = [&](const sf::Vector2f drag){
-            return drag.normalized() * std::min(getThrowDistance(player.getAttributes().strength, engine.getConfiguration().bulletPass), drag.length());
+            return drag.normalized() * std::min(player.getThrowDistance(engine.getConfiguration().bulletPass), drag.length());
         };
 
         throwPath.setup(player.getPosition(), player.getPosition() - fixedThrowVector(dragDist * engine.getPreferences().throwScalar), player.getAttributes().special, engine.getConfiguration().bulletPass);

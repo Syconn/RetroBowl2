@@ -8,6 +8,10 @@ void ResourceManager::tick() const {
     save.tick();
 }
 
+DataManager &ResourceManager::getData() {
+    return data;
+}
+
 ShaderManager &ResourceManager::getShaders() {
     return shaders;
 }

@@ -35,13 +35,13 @@ struct Bounce {
     float bounceHeight = 12.f;
 };
 
-enum class Type {
+enum class FootballType {
     DEFAULT, BROWN, FULL_LACES, NO_LACES, BLACK, HALF_LACES, WHITE
 };
 
 class Football : public Entity {
 public:
-    explicit Football(TextureAtlas& atlas, const Type type = Type::DEFAULT): spriteSheet(atlas, "spritesheets/football.png", static_cast<unsigned short>(type), SpriteType::ANIMATED), type(type) {
+    explicit Football(TextureAtlas& atlas, const FootballType type = FootballType::DEFAULT): spriteSheet(atlas, "spritesheets/football.png", static_cast<unsigned short>(type), SpriteType::ANIMATED), type(type) {
         sf::RectangleShape shape{{WIDTH, HEIGHT}};
         shape.setOrigin(shape.getGeometricCenter());
         spriteSheet.setupSheet(std::make_unique<sf::RectangleShape>(shape));
@@ -62,7 +62,7 @@ private:
     sf::Vector2f endPoint;
     FootballTrail trail;
     Bounce bounce;
-    Type type;
+    FootballType type;
 
     bool isBullet{};
     float baseAngle{};

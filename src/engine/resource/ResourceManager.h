@@ -12,6 +12,7 @@ class ResourceManager {
 public:
     explicit ResourceManager(Preferences& preferences): shaders(*this), data(*this), save(preferences) {}
     void tick() const;
+    DataManager& getData();
     ShaderManager& getShaders();
     TextureAtlas& getAtlas();
 private:

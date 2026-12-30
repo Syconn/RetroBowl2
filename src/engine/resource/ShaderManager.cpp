@@ -3,6 +3,8 @@
 //
 
 #include "ShaderManager.h"
+
+#include "ResourceManager.h"
 #include "SFML/Graphics/Shader.hpp"
 
 ShaderManager::ShaderManager(ResourceManager &manager): manager(manager) {
@@ -22,20 +24,27 @@ sf::RenderStates ShaderManager::crtShader(const sf::Glsl::Vec2 resolution, const
     return states;
 }
 
-sf::RenderStates ShaderManager::playerMaskShader() {
+sf::RenderStates ShaderManager::playerMaskShader(const PlayerUniform& uniform) {
+    const auto [teams] = manager.getData().getJson("uniforms").get<UniformConfig>();
+    const auto it = teams.find(uniform.team);
+    if (it == teams.end()) throw std::runtime_error("Team not found: " + uniform.team);
+    const auto& team = it->second;
+    const auto& [colors] = team.get(uniform.type);
+
     sf::Shader & shader = getShader("player_mask");
-    shader.setUniform("helmet", sf::Glsl::Vec4(1.f / 255.f, 1.f / 255.f, 1.f / 255.f, 1.f));
-    shader.setUniform("helmet_detail", sf::Glsl::Vec4(36.f / 255.f, 18.f / 255.f, 95.f / 255.f, 1.f));
-    shader.setUniform("skin", sf::Glsl::Vec4(178.f / 255.f, 138.f / 255.f, 94.f / 255.f, 1.f));
-    shader.setUniform("facemask", sf::Glsl::Vec4(158.f / 255.f, 158.f / 255.f, 158.f / 255.f, 1.f));
-    shader.setUniform("jersey", sf::Glsl::Vec4(36.f / 255.f, 18.f / 255.f, 95.f / 255.f, 1.f));
-    shader.setUniform("sleeve_stripe", sf::Glsl::Vec4(1.f / 255.f, 1.f / 255.f, 1.f / 255.f, 1.f));
-    shader.setUniform("pants", sf::Glsl::Vec4(1.f, 1.f, 1.f, 1.f));
-    shader.setUniform("pants_stripe", sf::Glsl::Vec4(36.f / 255.f, 18.f / 255.f, 95.f / 255.f, 1.f));
-    shader.setUniform("pants_shade", sf::Glsl::Vec4(217.f / 255.f, 217.f / 255.f, 217.f / 255.f, 1.f));
-    shader.setUniform("sock_upper", sf::Glsl::Vec4(1.f / 255.f, 1.f / 255.f, 1.f / 255.f, 1.f));
-    shader.setUniform("sock_lower", sf::Glsl::Vec4(230.f / 255.f, 230.f / 255.f, 230.f / 255.f, 1.f));
-    shader.setUniform("cleats", sf::Glsl::Vec4(0.f, 0.f, 0.f, 1.f));
+    shader.setUniform("helmet", hexToVec4(colors.helmet));
+    shader.setUniform("helmet_detail", hexToVec4(colors.helmet_detail));
+    shader.setUniform("skin", hexToVec4(colors.skin));
+    shader.setUniform("facemask", hexToVec4(colors.facemask));
+    shader.setUniform("jersey", hexToVec4(colors.jersey));
+    shader.setUniform("sleeve_stripe", hexToVec4(colors.sleeve_stripe));
+    shader.setUniform("pants", hexToVec4(colors.pants));
+    shader.setUniform("pants_stripe", hexToVec4(colors.pants_stripe));
+    shader.setUniform("pants_shade", hexToVec4(colors.pants_shade));
+    shader.setUniform("sock_upper", hexToVec4(colors.sock_upper));
+    shader.setUniform("sock_lower", hexToVec4(colors.sock_lower));
+    shader.setUniform("cleats", hexToVec4(colors.cleats));
+
     sf::RenderStates states;
     states.shader = &shader;
     return states;

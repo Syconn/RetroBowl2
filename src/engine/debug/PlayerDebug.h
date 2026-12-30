@@ -18,12 +18,12 @@ class PlayerDebug : public DebugInstance {
     void end() override;
 
   private:
-    void speedTest();
+    void speedTest() const;
     void speedTestRender(sf::RenderTarget &target);
     void speedTestTick(float deltaTime);
     void movementTest();
     void movementTestRender(sf::RenderTarget &target);
-    void movementTestTick(float deltaTime);
+    void movementTestTick(float deltaTime) const;
     bool running = false;
     Player player;
 };

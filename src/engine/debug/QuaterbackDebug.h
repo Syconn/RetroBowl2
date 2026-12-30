@@ -24,7 +24,7 @@ public:
     void start() override;
     void end() override;
 private:
-    void throwTest();
+    void throwTest() const;
     void throwTestRender(sf::RenderTarget &renderTarget);
     void throwTestTick(float deltaTime);
 

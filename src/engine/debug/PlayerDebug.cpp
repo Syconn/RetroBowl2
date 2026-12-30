@@ -7,7 +7,7 @@
 #include "DebugManager.h"
 #include "../GameEngine.h"
 
-PlayerDebug::PlayerDebug(DebugManager &manager, GameEngine &engine) : DebugInstance(manager, engine), player(engine.getResources().getShaders(), engine.getResources().getAtlas()) {}
+PlayerDebug::PlayerDebug(DebugManager &manager, GameEngine &engine) : DebugInstance(manager, engine), player(engine.getResources()) {}
 
 void PlayerDebug::renderMenu() {
     switch (manager.currentState()) {
@@ -64,7 +64,7 @@ void PlayerDebug::end() {
     }
 }
 
-void PlayerDebug::speedTest() {
+void PlayerDebug::speedTest() const {
     player.setPosition({650.f, 150.f});
     engine.getManager().startTimer();
     engine.getConfiguration().xView = 650.f;
@@ -90,11 +90,11 @@ void PlayerDebug::movementTestRender(sf::RenderTarget &target) {
     player.render(target);
 }
 
-void PlayerDebug::movementTestTick(const float deltaTime) {
+void PlayerDebug::movementTestTick(const float deltaTime) const {
     if (!running) return;
 
     auto updatePosition = player.getPosition();
-    updatePosition -= {player.getPlayerSpeed() * deltaTime, 0.f};
+    updatePosition -= {player.getSpeed() * deltaTime, 0.f};
 
     if (engine.getInputHandler().userJukedUp()) updatePosition.y -= PLAYER_JUKE;
     if (engine.getInputHandler().userJukedDown()) updatePosition.y += PLAYER_JUKE;
