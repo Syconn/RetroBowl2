@@ -30,6 +30,7 @@ public:
     SpriteSheet(TextureAtlas& atlas, const std::string& id, const unsigned short selection, const SpriteType type = SpriteType::STATIC): texture(atlas.getTexture(id)), sheet(AnimatedSpriteSheet(atlas.getSheet(id), selection)), type(type), shape(nullptr) {}
     void setupSheet(std::unique_ptr<sf::Shape> sprite);
     void render(sf::RenderTarget&) const;
+    void render(sf::RenderTarget&, const sf::RenderStates &) const;
     void tick(float deltaTime);
     Animation& getAnimation();
     sf::IntRect getFrame();

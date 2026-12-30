@@ -5,9 +5,9 @@
 #include "Player.h"
 #include "SFML/Graphics/RenderTarget.hpp"
 
-Player::Player(TextureAtlas& atlas) : body(atlas, "spritesheets/player.png", [this] {
+Player::Player(ShaderManager& shaders, TextureAtlas& atlas) : shaders(shaders), body(atlas, "spritesheets/player.png", [this] {
     return getAnimation();
-}), attributes() {
+}) {
     sf::RectangleShape shape({X_SIZE, Y_SIZE});
     shape.setOrigin(shape.getGeometricCenter());
     shape.setScale({-1.f, 1.f});
@@ -23,7 +23,7 @@ sf::Vector2f Player::getPosition() const {
 }
 
 void Player::render(sf::RenderTarget &target) {
-    body.visual.render(target);
+    body.visual.render(target, shaders.playerMaskShader());
 }
 
 float Player::getPlayerSpeed() const {

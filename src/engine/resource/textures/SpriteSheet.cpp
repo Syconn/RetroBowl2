@@ -11,7 +11,11 @@ void SpriteSheet::setupSheet(std::unique_ptr<sf::Shape> sprite) {
 }
 
 void SpriteSheet::render(sf::RenderTarget &target) const {
-    if (shape != nullptr) target.draw(*shape);
+    render(target, sf::RenderStates::Default);
+}
+
+void SpriteSheet::render(sf::RenderTarget &target, const sf::RenderStates &shader) const {
+    if (shape != nullptr) target.draw(*shape, shader);
 }
 
 void SpriteSheet::tick(const float deltaTime) {

@@ -9,7 +9,7 @@
 #include <imgui.h>
 #include "../../util/ImGuiHelper.h"
 
-QuaterbackDebug::QuaterbackDebug(DebugManager &manager, GameEngine &engine): DebugInstance(manager, engine), football(engine.getResources().getAtlas()), player(engine.getResources().getAtlas()) {}
+QuaterbackDebug::QuaterbackDebug(DebugManager &manager, GameEngine &engine): DebugInstance(manager, engine), football(engine.getResources().getAtlas()), player(engine.getResources().getShaders(), engine.getResources().getAtlas()) {}
 
 void QuaterbackDebug::renderMenu() {
     switch (manager.currentState()) {

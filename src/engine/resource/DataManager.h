@@ -12,12 +12,14 @@ namespace fs = std::filesystem;
 
 enum class DataType {
     UNKNOWN,
+    DATA,
     TEXTURE,
     SPRITE
 };
 
 NLOHMANN_JSON_SERIALIZE_ENUM(DataType, {
     {DataType::UNKNOWN, nullptr},
+    {DataType::DATA, "data"},
     {DataType::TEXTURE, "texture"},
     {DataType::SPRITE, "sprite"}
 })

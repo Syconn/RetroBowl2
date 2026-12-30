@@ -3,6 +3,7 @@
 //
 
 #pragma once
+#include "../../engine/resource/ShaderManager.h"
 #include "../../engine/resource/textures/SpriteSheet.h"
 #include "Entity.h"
 #include "SFML/Graphics.hpp"
@@ -91,7 +92,7 @@ constexpr float getThrowDistance(const unsigned strength, const bool bullet) {
 
 class Player : public Entity {
 public:
-    explicit Player(TextureAtlas& atlas);
+    explicit Player(ShaderManager& shaders, TextureAtlas& atlas);
     void setPosition(sf::Vector2f position) const;
     sf::Vector2f getPosition() const;
     void render(sf::RenderTarget& target) override;
@@ -107,6 +108,7 @@ public:
         return attributes;
     }
 private:
+    ShaderManager& shaders;
     PlayerBody body;
-    PlayerAttributes attributes;
+    PlayerAttributes attributes{};
 };
