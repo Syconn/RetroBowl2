@@ -1,0 +1,18 @@
+{
+  "type": "sprite",
+  "texture": "spritesheets/player.png",
+  "animations": {
+    "QB_STAND": {
+      "start": [24, 0],
+      "size": [9, 16]
+    },
+    "SKILL_STAND": {
+      "start": [10, 5],
+      "size": [13, 11]
+    },
+    "OL_STAND": {
+      "start": [24, 0],
+      "size": [9, 16]
+    }
+  }
+}

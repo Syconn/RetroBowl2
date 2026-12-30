@@ -14,7 +14,7 @@ struct Sprite {
 struct Animation {
     sf::Vector2i start;
     sf::Vector2i size;
-    float frameTime = 0.0f;
+    float frameTime = 1.f;
     unsigned short frames = 1;
     unsigned short gap = 0;
     bool vertical = true;
@@ -30,7 +30,7 @@ namespace sf {
 inline void from_json(const nlohmann::json& j, Animation& a) {
     a.start = j.value("start", sf::Vector2i{0, 0});
     a.size = j.value("size", sf::Vector2i{0, 0});
-    a.frameTime = j.value("frameTime", 0.0f);
+    a.frameTime = j.value("frameTime", 1.0f);
     a.frames = j.value("frames", static_cast<unsigned short>(1));
     a.gap = j.value("gap", static_cast<unsigned short>(0));
     a.vertical = j.value("vertical", true);
