@@ -7,6 +7,8 @@
 #include "DebugManager.h"
 #include "../GameEngine.h"
 
+PlayerDebug::PlayerDebug(DebugManager &manager, GameEngine &engine) : DebugInstance(manager, engine), player(engine.getResources().getAtlas()) {}
+
 void PlayerDebug::renderMenu() {
     switch (manager.currentState()) {
         case DebugState::PLAYER_SPEED_TEST:

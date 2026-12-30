@@ -9,6 +9,7 @@
 #include "DebugInstance.h"
 
 struct Configuration;
+class GameEngine;
 
 template<typename T> std::string writeVector(sf::Vector2<T> vector2) {
     return std::to_string(vector2.x) + "X " + std::to_string(vector2.y) + "Y";

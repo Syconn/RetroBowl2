@@ -23,5 +23,8 @@ sf::RenderStates ShaderManager::crtShader(const sf::Glsl::Vec2 resolution, const
 }
 
 sf::Shader &ShaderManager::getShader(const std::string &id) {
-    return shaders.at("resources/shaders/" + id + ".frag");
+    const auto path = "resources/shaders/" + id + ".frag";
+    const auto it = shaders.find(path);
+    if (it == shaders.end()) throw std::runtime_error("Shader Manager: Shader not found: " + path);
+    return it->second;
 }

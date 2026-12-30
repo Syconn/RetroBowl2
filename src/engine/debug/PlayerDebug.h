@@ -10,7 +10,7 @@ struct Configuration;
 
 class PlayerDebug : public DebugInstance {
   public:
-    explicit PlayerDebug(DebugManager &manager, GameEngine &engine) : DebugInstance(manager, engine) {}
+    explicit PlayerDebug(DebugManager &manager, GameEngine &engine);
     void renderMenu() override;
     void renderComponents(sf::RenderTarget &target) override;
     void tick(float deltaTime) override;

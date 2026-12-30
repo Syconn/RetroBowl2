@@ -3,18 +3,25 @@
 //
 
 #pragma once
+#include "../../engine/resource/textures/SpriteSheet.h"
 #include "Entity.h"
 #include "SFML/Graphics.hpp"
 
 inline constexpr unsigned X_SIZE = 11, Y_SIZE = 18, PLAYER_JUKE = 5;
 inline constexpr unsigned MAX_BULLET_DIST = 245, MAX_THROW_DIST = 315, MIN_BULLET_DIST = 100, MIN_THROW_DIST = 115;
 
-struct PlayerVisual {
-    sf::RectangleShape body;
+struct PlayerBody {
+    SpriteSheet visual;
+
+    PlayerBody(TextureAtlas& atlas, const std::string& id, const std::function<std::string()> &func): visual(atlas, id, func) {}
 };
 
 enum class Position {
     QB, TE, RB, WR, DL, LB, DB, K
+};
+
+enum class AnimationState {
+    STANDING
 };
 
 enum class MovementMode {
@@ -84,12 +91,13 @@ constexpr float getThrowDistance(const unsigned strength, const bool bullet) {
 
 class Player : public Entity {
 public:
-    Player();
-    void setPosition(sf::Vector2f position);
+    explicit Player(TextureAtlas& atlas);
+    void setPosition(sf::Vector2f position) const;
     sf::Vector2f getPosition() const;
     void render(sf::RenderTarget& target) override;
     void tick(float deltaTime) override;
     float getPlayerSpeed() const;
+    std::string getAnimation();
 
     std::string getPositionName() const {
         return POSITION_NAMES[static_cast<int>(attributes.position)];
@@ -99,6 +107,6 @@ public:
         return attributes;
     }
 private:
-    PlayerVisual visual;
+    PlayerBody body;
     PlayerAttributes attributes;
 };

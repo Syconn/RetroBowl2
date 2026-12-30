@@ -54,6 +54,7 @@ public:
     bool tickMoving(float deltaTime);
     void toss(sf::Vector2f start, sf::Vector2f end, bool bullet);
     bool collides(sf::Vector2f point) const;
+    
 private:
     SpriteSheet spriteSheet;
     sf::CircleShape target{2};

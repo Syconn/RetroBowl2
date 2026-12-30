@@ -44,12 +44,12 @@ void TextureAtlas::loadSprite(const nlohmann::json & json) {
 
 sf::Texture &TextureAtlas::getTexture(const std::string& path) {
     const auto it = atlas.find(path);
-    if (it == atlas.end()) throw std::runtime_error("TextureAtlas: Texture not found: " + path);
+    if (it == atlas.end()) throw std::runtime_error("Texture Atlas: Texture not found: " + path);
     return it->second;
 }
 
 SpriteSheetData &TextureAtlas::getSheet(const std::string & path) {
     const auto it = spriteSheets.find(path);
-    if (it == spriteSheets.end()) throw std::runtime_error("TextureAtlas: Sprite Sheet not found: " + path);
+    if (it == spriteSheets.end()) throw std::runtime_error("Texture Atlas: Sprite Sheet not found: " + path);
     return it->second;
 }

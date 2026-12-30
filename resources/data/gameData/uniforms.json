@@ -1,0 +1,2299 @@
+{
+  "type": "data",
+  "mask_key": {
+    "helmet": "#FF0000",
+    "helmet_detail": "#800000",
+    "skin": "#0000FF",
+    "facemask": "#9E9E9E",
+    "jersey": "#8080FF",
+    "sleeve_stripe": "#808080",
+    "pants": "#FF00FF",
+    "pants_stripe": "#000080",
+    "pants_shade": "#800080",
+    "sock_upper": "#008000",
+    "sock_lower": "#00FF00",
+    "cleats": "#FFFF00"
+  },
+  "uniform_key": [
+    "home",
+    "away",
+    "alt",
+    "rush"
+  ],
+  "teams": {
+    "Baltimore": {
+      "home": {
+        "row": 0,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#24125F",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#24125F",
+          "sleeve_stripe": "#010101",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#24125F",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#010101",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 1,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#24125F",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#24125F",
+          "pants": "#010101",
+          "pants_stripe": "#010101",
+          "pants_shade": "#010101",
+          "sock_upper": "#010101",
+          "sock_lower": "#010101",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 2,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#24125F",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#24125F",
+          "pants": "#24125F",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#1F1051",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 3,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#24125F",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#24125F",
+          "sleeve_stripe": "#24125F",
+          "pants": "#24125F",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#1F1051",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Buffalo": {
+      "home": {
+        "row": 4,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#003087",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#003087",
+          "sleeve_stripe": "#C8102E",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#C8102E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#003087",
+          "sock_lower": "#003087",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 5,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#003087",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#003087",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#C8102E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#E6E6E6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 6,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#003087",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#003087",
+          "sleeve_stripe": "#C8102E",
+          "pants": "#003087",
+          "pants_stripe": "#C8102E",
+          "pants_shade": "#002973",
+          "sock_upper": "#003087",
+          "sock_lower": "#003087",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 7,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#003087",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#C8102E",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#C8102E",
+          "pants_stripe": "#003087",
+          "pants_shade": "#AB0E28",
+          "sock_upper": "#B40E29",
+          "sock_lower": "#B40E29",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Cincinnati": {
+      "home": {
+        "row": 8,
+        "colors": {
+          "helmet": "#DC4405",
+          "helmet_detail": "#000000",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#000000",
+          "sleeve_stripe": "#DC4405",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#DC4405",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#000000",
+          "sock_lower": "#000000",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 9,
+        "colors": {
+          "helmet": "#DC4405",
+          "helmet_detail": "#010101",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#010101",
+          "pants": "#010101",
+          "pants_stripe": "#DC4405",
+          "pants_shade": "#010101",
+          "sock_upper": "#E6E6E6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 10,
+        "colors": {
+          "helmet": "#DBE9F4",
+          "helmet_detail": "#010101",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#010101",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#010101",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#E6E6E6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 11,
+        "colors": {
+          "helmet": "#DC4405",
+          "helmet_detail": "#010101",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#DC4405",
+          "sleeve_stripe": "#010101",
+          "pants": "#010101",
+          "pants_stripe": "#DC4405",
+          "pants_shade": "#010101",
+          "sock_upper": "#C32B00",
+          "sock_lower": "#C32B00",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Cleveland": {
+      "home": {
+        "row": 12,
+        "colors": {
+          "helmet": "#EB3300",
+          "helmet_detail": "#EB3300",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#321C00",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#EB3300",
+          "pants_stripe": "#321C00",
+          "pants_shade": "#C82C00",
+          "sock_upper": "#D42E00",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 13,
+        "colors": {
+          "helmet": "#EB3300",
+          "helmet_detail": "#EB3300",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#321C00",
+          "pants": "#321C00",
+          "pants_stripe": "#EB3300",
+          "pants_shade": "#2B1800",
+          "sock_upper": "#D42E00",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 14,
+        "colors": {
+          "helmet": "#EB3300",
+          "helmet_detail": "#EB3300",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#321C00",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#EB3300",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#321C00",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 15,
+        "colors": {
+          "helmet": "#EB3300",
+          "helmet_detail": "#EB3300",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#321C00",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#EB3300",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#321C00",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Denver": {
+      "home": {
+        "row": 16,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FC4C02",
+          "sleeve_stripe": "#FC4C02",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 17,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 18,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0C2340",
+          "sleeve_stripe": "#0C2340",
+          "pants": "#0C2340",
+          "pants_stripe": "#FC4C02",
+          "pants_shade": "#0B1E37",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 19,
+        "colors": {
+          "helmet": "#001489",
+          "helmet_detail": "#C32B00",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#C32B00",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#C32B00",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#C32B00",
+          "sock_lower": "#FFFFFF",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Houston": {
+      "home": {
+        "row": 20,
+        "colors": {
+          "helmet": "#091F2C",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#091F2C",
+          "sleeve_stripe": "#A6192E",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#091F2C",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#081C28",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 21,
+        "colors": {
+          "helmet": "#091F2C",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#091F2C",
+          "pants": "#091F2C",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#081B26",
+          "sock_upper": "#081C28",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 22,
+        "colors": {
+          "helmet": "#9C0002",
+          "helmet_detail": "#091F2C",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#A6192E",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#091F2C",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#A6192E",
+          "sock_lower": "#A6192E",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 23,
+        "colors": {
+          "helmet": "#091F2C",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#091F2C",
+          "sleeve_stripe": "#A6192E",
+          "pants": "#091F2C",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#081B26",
+          "sock_upper": "#081C28",
+          "sock_lower": "#081C28",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Indianapolis": {
+      "home": {
+        "row": 24,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#003A70",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#003A70",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#003A70",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#003465",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 25,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#003A70",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#003A70",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#003A70",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#003465",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 26,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#003087",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#003087",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#B2B4B2",
+          "pants_stripe": "#003087",
+          "pants_shade": "#989A98",
+          "sock_upper": "#002B7A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 27,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#003A70",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#003A70",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#003A70",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#003260",
+          "sock_upper": "#003465",
+          "sock_lower": "#003465",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Jacksonville": {
+      "home": {
+        "row": 28,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#8E7831",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#006271",
+          "sleeve_stripe": "#010101",
+          "pants": "#010101",
+          "pants_stripe": "#010101",
+          "pants_shade": "#010101",
+          "sock_upper": "#006271",
+          "sock_lower": "#006271",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 29,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#8E7831",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#010101",
+          "pants": "#010101",
+          "pants_stripe": "#010101",
+          "pants_shade": "#010101",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 30,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#8E7831",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#006271",
+          "pants": "#010101",
+          "pants_stripe": "#010101",
+          "pants_shade": "#010101",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 31,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#8E7831",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#006271",
+          "sleeve_stripe": "#010101",
+          "pants": "#006271",
+          "pants_stripe": "#006271",
+          "pants_shade": "#005461",
+          "sock_upper": "#005866",
+          "sock_lower": "#005866",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Kansas City": {
+      "home": {
+        "row": 32,
+        "colors": {
+          "helmet": "#C8102E",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#C8102E",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#C8102E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#B40E29",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 33,
+        "colors": {
+          "helmet": "#C8102E",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#C8102E",
+          "pants": "#C8102E",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#AB0E28",
+          "sock_upper": "#FFB81C",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 34,
+        "colors": {
+          "helmet": "#C8102E",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#C8102E",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#C8102E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#B40E29",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 35,
+        "colors": {
+          "helmet": "#C8102E",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#C8102E",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#C8102E",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#AB0E28",
+          "sock_upper": "#B40E29",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Las Vegas": {
+      "home": {
+        "row": 36,
+        "colors": {
+          "helmet": "#87909A",
+          "helmet_detail": "#010101",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#A2AAAD",
+          "pants": "#A2AAAD",
+          "pants_stripe": "#010101",
+          "pants_shade": "#8A9194",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 37,
+        "colors": {
+          "helmet": "#87909A",
+          "helmet_detail": "#010101",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#010101",
+          "pants": "#A2AAAD",
+          "pants_stripe": "#010101",
+          "pants_shade": "#8A9194",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 38,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#010101",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#2C68FF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#2C68FF",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#010101",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 39,
+        "colors": {
+          "helmet": "#87909A",
+          "helmet_detail": "#010101",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#A2AAAD",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#A2AAAD",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#E6E6E6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Los Angeles C": {
+      "home": {
+        "row": 40,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#FFB81C",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0072CE",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#FFB81C",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#D99D18",
+          "sock_upper": "#0072CE",
+          "sock_lower": "#FFFFFF",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 41,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#FFB81C",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#FFB81C",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#0072CE",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 42,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#0C2340",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0C2340",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#0C2340",
+          "pants_stripe": "#FFB81C",
+          "pants_shade": "#0B1E37",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#0B203A",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 43,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#FFB81C",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#003087",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#003087",
+          "pants_stripe": "#FFB81C",
+          "pants_shade": "#002973",
+          "sock_upper": "#002B7A",
+          "sock_lower": "#002B7A",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Miami": {
+      "home": {
+        "row": 44,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#008C95",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#008C95",
+          "sleeve_stripe": "#008C95",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#008C95",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#007E86",
+          "sock_lower": "#007E86",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 45,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#008C95",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#008C95",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#007E86",
+          "sock_lower": "#007E86",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 46,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#008C95",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FC4C02",
+          "sleeve_stripe": "#008C95",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#008C95",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#FC4C02",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 47,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#2C68FF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#008C95",
+          "sleeve_stripe": "#008C95",
+          "pants": "#008C95",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#00787F",
+          "sock_upper": "#007E86",
+          "sock_lower": "#007E86",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "New England": {
+      "home": {
+        "row": 48,
+        "colors": {
+          "helmet": "#8D9093",
+          "helmet_detail": "#0C2340",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0C2340",
+          "sleeve_stripe": "#C8102E",
+          "pants": "#0C2340",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#0B1E37",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 49,
+        "colors": {
+          "helmet": "#8D9093",
+          "helmet_detail": "#0C2340",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#C8102E",
+          "pants": "#0C2340",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#0B1E37",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 50,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#003087",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#C8102E",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#C8102E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#C8102E",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 51,
+        "colors": {
+          "helmet": "#8D9093",
+          "helmet_detail": "#0C2340",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0C2340",
+          "sleeve_stripe": "#A2AAAD",
+          "pants": "#A2AAAD",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#8A9194",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "New York J": {
+      "home": {
+        "row": 52,
+        "colors": {
+          "helmet": "#115740",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#115740",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#115740",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#0F4E3A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 53,
+        "colors": {
+          "helmet": "#115740",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#115740",
+          "pants": "#115740",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#0F4B37",
+          "sock_upper": "#0F4E3A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 54,
+        "colors": {
+          "helmet": "#115740",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#115740",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#115740",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#0F4B37",
+          "sock_upper": "#E6E6E6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 55,
+        "colors": {
+          "helmet": "#18171A",
+          "helmet_detail": "#115740",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#115740",
+          "pants": "#010101",
+          "pants_stripe": "#115740",
+          "pants_shade": "#010101",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Pittsburgh": {
+      "home": {
+        "row": 56,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#FFB81C",
+          "pants_stripe": "#010101",
+          "pants_shade": "#D99D18",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 57,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#FFB81C",
+          "pants_stripe": "#010101",
+          "pants_shade": "#D99D18",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 58,
+        "colors": {
+          "helmet": "#FFB81C",
+          "helmet_detail": "#FFB81C",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#010101",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#FFB81C",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#010101",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 59,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#010101",
+          "pants_stripe": "#FFB81C",
+          "pants_shade": "#010101",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Tennessee": {
+      "home": {
+        "row": 60,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#418FDE",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0C2340",
+          "sleeve_stripe": "#418FDE",
+          "pants": "#0C2340",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#0B1E37",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#0B203A",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 61,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#418FDE",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#418FDE",
+          "pants": "#0C2340",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#0B1E37",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 62,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#418FDE",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0C2340",
+          "sleeve_stripe": "#B2B4B2",
+          "pants": "#418FDE",
+          "pants_stripe": "#B2B4B2",
+          "pants_shade": "#387ABD",
+          "sock_upper": "#0C2340",
+          "sock_lower": "#0C2340",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 63,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#418FDE",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#418FDE",
+          "sleeve_stripe": "#B2B4B2",
+          "pants": "#0C2340",
+          "pants_stripe": "#B2B4B2",
+          "pants_shade": "#0B1E37",
+          "sock_upper": "#263D5A",
+          "sock_lower": "#263D5A",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Arizona": {
+      "home": {
+        "row": 64,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#9B2743",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#9B2743",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#9B2743",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#84223A",
+          "sock_upper": "#8C233C",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 65,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#9B2743",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#9B2743",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#9B2743",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#8C233C",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 66,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#9B2743",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#9B2743",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#9B2743",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#8C233C",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 67,
+        "colors": {
+          "helmet": "#18171A",
+          "helmet_detail": "#9B2743",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#010101",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#010101",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Atlanta": {
+      "home": {
+        "row": 68,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#010101",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 69,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#010101",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#010101",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 70,
+        "colors": {
+          "helmet": "#A6192E",
+          "helmet_detail": "#010101",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#010101",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#951729",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 71,
+        "colors": {
+          "helmet": "#010101",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#A6192E",
+          "sleeve_stripe": "#A6192E",
+          "pants": "#010101",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#010101",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Carolina": {
+      "home": {
+        "row": 72,
+        "colors": {
+          "helmet": "#8D9093",
+          "helmet_detail": "#101820",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#101820",
+          "sleeve_stripe": "#0085CA",
+          "pants": "#B2B4B2",
+          "pants_stripe": "#0085CA",
+          "pants_shade": "#989A98",
+          "sock_upper": "#101820",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 73,
+        "colors": {
+          "helmet": "#8D9093",
+          "helmet_detail": "#101820",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#0085CA",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#0085CA",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#0078B6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 74,
+        "colors": {
+          "helmet": "#8D9093",
+          "helmet_detail": "#101820",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0085CA",
+          "sleeve_stripe": "#101820",
+          "pants": "#B2B4B2",
+          "pants_stripe": "#0085CA",
+          "pants_shade": "#989A98",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 75,
+        "colors": {
+          "helmet": "#110011",
+          "helmet_detail": "#0085CA",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#101820",
+          "sleeve_stripe": "#0085CA",
+          "pants": "#101820",
+          "pants_stripe": "#0085CA",
+          "pants_shade": "#0E151C",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Chicago": {
+      "home": {
+        "row": 76,
+        "colors": {
+          "helmet": "#091F2C",
+          "helmet_detail": "#DC4405",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#091F2C",
+          "sleeve_stripe": "#DC4405",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#DC4405",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#091F2C",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 77,
+        "colors": {
+          "helmet": "#091F2C",
+          "helmet_detail": "#DC4405",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#DC4405",
+          "pants": "#091F2C",
+          "pants_stripe": "#DC4405",
+          "pants_shade": "#081B26",
+          "sock_upper": "#C63D05",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 78,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#E35205",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#0C2340",
+          "pants": "#0C2340",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#0B1E37",
+          "sock_upper": "#E35205",
+          "sock_lower": "#0B203A",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 79,
+        "colors": {
+          "helmet": "#FF2300",
+          "helmet_detail": "#0C2340",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FB4900",
+          "sleeve_stripe": "#0C2340",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#FB4900",
+          "sock_lower": "#0B203A",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Dallas": {
+      "home": {
+        "row": 80,
+        "colors": {
+          "helmet": "#87909A",
+          "helmet_detail": "#0C2340",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#003087",
+          "pants": "#AECBD1",
+          "pants_stripe": "#003087",
+          "pants_shade": "#95ADB2",
+          "sock_upper": "#002B7A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 81,
+        "colors": {
+          "helmet": "#87909A",
+          "helmet_detail": "#0C2340",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0C2340",
+          "sleeve_stripe": "#A2AAAD",
+          "pants": "#A2AAAD",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#8A9194",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 82,
+        "colors": {
+          "helmet": "#F5F5F4",
+          "helmet_detail": "#0C2340",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0C2340",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 83,
+        "colors": {
+          "helmet": "#F5F5F4",
+          "helmet_detail": "#0C2340",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#0C2340",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#E6E6E6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Detroit": {
+      "home": {
+        "row": 84,
+        "colors": {
+          "helmet": "#87909A",
+          "helmet_detail": "#0069B1",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0069B1",
+          "sleeve_stripe": "#A2AAAD",
+          "pants": "#A2AAAD",
+          "pants_stripe": "#0069B1",
+          "pants_shade": "#8A9194",
+          "sock_upper": "#005F9F",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 85,
+        "colors": {
+          "helmet": "#87909A",
+          "helmet_detail": "#0069B1",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#0069B1",
+          "pants": "#A2AAAD",
+          "pants_stripe": "#0069B1",
+          "pants_shade": "#8A9194",
+          "sock_upper": "#005F9F",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 86,
+        "colors": {
+          "helmet": "#87909A",
+          "helmet_detail": "#0069B1",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#0069B1",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#E6E6E6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 87,
+        "colors": {
+          "helmet": "#87909A",
+          "helmet_detail": "#0069B1",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#545859",
+          "sleeve_stripe": "#0069B1",
+          "pants": "#545859",
+          "pants_stripe": "#545859",
+          "pants_shade": "#484B4C",
+          "sock_upper": "#4C4F50",
+          "sock_lower": "#4C4F50",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Green Bay": {
+      "home": {
+        "row": 88,
+        "colors": {
+          "helmet": "#FFB81C",
+          "helmet_detail": "#183029",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#183029",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#FFB81C",
+          "pants_stripe": "#183029",
+          "pants_shade": "#D99D18",
+          "sock_upper": "#183029",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 89,
+        "colors": {
+          "helmet": "#FFB81C",
+          "helmet_detail": "#183029",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#183029",
+          "pants": "#FFB81C",
+          "pants_stripe": "#183029",
+          "pants_shade": "#D99D18",
+          "sock_upper": "#183029",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 90,
+        "colors": {
+          "helmet": "#AC916B",
+          "helmet_detail": "#AC916B",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFB81C",
+          "sleeve_stripe": "#183029",
+          "pants": "#183029",
+          "pants_stripe": "#FFB81C",
+          "pants_shade": "#152923",
+          "sock_upper": "#FFD236",
+          "sock_lower": "#324A43",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 91,
+        "colors": {
+          "helmet": "#FFB81C",
+          "helmet_detail": "#FFB81C",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#183029",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#183029",
+          "pants_stripe": "#FFB81C",
+          "pants_shade": "#152923",
+          "sock_upper": "#183029",
+          "sock_lower": "#183029",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Los Angeles R": {
+      "home": {
+        "row": 92,
+        "colors": {
+          "helmet": "#1E22AA",
+          "helmet_detail": "#FFD100",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#1E22AA",
+          "sleeve_stripe": "#FFD100",
+          "pants": "#FFD100",
+          "pants_stripe": "#1E22AA",
+          "pants_shade": "#D9B200",
+          "sock_upper": "#1B1F99",
+          "sock_lower": "#1B1F99",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 93,
+        "colors": {
+          "helmet": "#1E22AA",
+          "helmet_detail": "#FFD100",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#D7D2CB",
+          "sleeve_stripe": "#1E22AA",
+          "pants": "#1E22AA",
+          "pants_stripe": "#FFD100",
+          "pants_shade": "#1A1D91",
+          "sock_upper": "#1B1F99",
+          "sock_lower": "#1B1F99",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 94,
+        "colors": {
+          "helmet": "#1E22AA",
+          "helmet_detail": "#FFD100",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#FFD100",
+          "pants": "#FFD100",
+          "pants_stripe": "#1E22AA",
+          "pants_shade": "#D9B200",
+          "sock_upper": "#1B1F99",
+          "sock_lower": "#1B1F99",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 95,
+        "colors": {
+          "helmet": "#1E22AA",
+          "helmet_detail": "#FFD100",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#1E22AA",
+          "sleeve_stripe": "#FFD100",
+          "pants": "#1E22AA",
+          "pants_stripe": "#FFD100",
+          "pants_shade": "#1A1D91",
+          "sock_upper": "#1B1F99",
+          "sock_lower": "#1B1F99",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Minnesota": {
+      "home": {
+        "row": 96,
+        "colors": {
+          "helmet": "#582C83",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#582C83",
+          "sleeve_stripe": "#FFC72C",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#582C83",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#4F2876",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 97,
+        "colors": {
+          "helmet": "#582C83",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#FFC72C",
+          "pants": "#582C83",
+          "pants_stripe": "#FFC72C",
+          "pants_shade": "#4B2670",
+          "sock_upper": "#4F2876",
+          "sock_lower": "#4F2876",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 98,
+        "colors": {
+          "helmet": "#582C83",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#FFC72C",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#582C83",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#4F2876",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 99,
+        "colors": {
+          "helmet": "#582C83",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#582C83",
+          "sleeve_stripe": "#FFC72C",
+          "pants": "#582C83",
+          "pants_stripe": "#FFC72C",
+          "pants_shade": "#4B2670",
+          "sock_upper": "#4F2876",
+          "sock_lower": "#4F2876",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "New Orleans": {
+      "home": {
+        "row": 100,
+        "colors": {
+          "helmet": "#A28D58",
+          "helmet_detail": "#010101",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#010101",
+          "pants": "#D3BC8D",
+          "pants_stripe": "#010101",
+          "pants_shade": "#B4A078",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 101,
+        "colors": {
+          "helmet": "#A28D58",
+          "helmet_detail": "#010101",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#D3BC8D",
+          "pants_stripe": "#010101",
+          "pants_shade": "#B4A078",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 102,
+        "colors": {
+          "helmet": "#18171A",
+          "helmet_detail": "#D3BC8D",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#D3BC8D",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#010101",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 103,
+        "colors": {
+          "helmet": "#A28D58",
+          "helmet_detail": "#010101",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#010101",
+          "pants": "#010101",
+          "pants_stripe": "#010101",
+          "pants_shade": "#010101",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "New York G": {
+      "home": {
+        "row": 104,
+        "colors": {
+          "helmet": "#001E62",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#001E62",
+          "sleeve_stripe": "#001E62",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#001E62",
+          "sock_lower": "#001E62",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 105,
+        "colors": {
+          "helmet": "#001E62",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#A6192E",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#951729",
+          "sock_lower": "#951729",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 106,
+        "colors": {
+          "helmet": "#001E62",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#003087",
+          "sleeve_stripe": "#C8102E",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#003087",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#003087",
+          "sock_lower": "#FFFFFF",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 107,
+        "colors": {
+          "helmet": "#001E62",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#001E62",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#001E62",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#E6E6E6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Philadelphia": {
+      "home": {
+        "row": 108,
+        "colors": {
+          "helmet": "#004851",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#004851",
+          "sleeve_stripe": "#010101",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#004851",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#010101",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 109,
+        "colors": {
+          "helmet": "#004851",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#010101",
+          "pants": "#010101",
+          "pants_stripe": "#004851",
+          "pants_shade": "#010101",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 110,
+        "colors": {
+          "helmet": "#004851",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#010101",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#004851",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#E6E6E6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 111,
+        "colors": {
+          "helmet": "#18171A",
+          "helmet_detail": "#FFFFFF",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#004851",
+          "pants": "#010101",
+          "pants_stripe": "#004851",
+          "pants_shade": "#010101",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "San Francisco": {
+      "home": {
+        "row": 112,
+        "colors": {
+          "helmet": "#89734C",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#A6192E",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#C6AA76",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#A99165",
+          "sock_upper": "#951729",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 113,
+        "colors": {
+          "helmet": "#89734C",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#A6192E",
+          "pants": "#C6AA76",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#A99165",
+          "sock_upper": "#951729",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 114,
+        "colors": {
+          "helmet": "#89734C",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#A6192E",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#E6E6E6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 115,
+        "colors": {
+          "helmet": "#89734C",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#A6192E",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#E6E6E6",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Seattle": {
+      "home": {
+        "row": 116,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#7C878E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#0C2340",
+          "sleeve_stripe": "#78BE21",
+          "pants": "#0C2340",
+          "pants_stripe": "#78BE21",
+          "pants_shade": "#0B1E37",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 117,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#7C878E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#0C2340",
+          "pants": "#0C2340",
+          "pants_stripe": "#78BE21",
+          "pants_shade": "#0B1E37",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 118,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#7C878E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#A2AAAD",
+          "sleeve_stripe": "#0C2340",
+          "pants": "#A2AAAD",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#8A9194",
+          "sock_upper": "#0B203A",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 119,
+        "colors": {
+          "helmet": "#0C2340",
+          "helmet_detail": "#7C878E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#78BE21",
+          "sleeve_stripe": "#0C2340",
+          "pants": "#78BE21",
+          "pants_stripe": "#0C2340",
+          "pants_shade": "#67A21D",
+          "sock_upper": "#2C68FF",
+          "sock_lower": "#2C68FF",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Tampa Bay": {
+      "home": {
+        "row": 120,
+        "colors": {
+          "helmet": "#433D37",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#A6192E",
+          "sleeve_stripe": "#3D3935",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#010101",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 121,
+        "colors": {
+          "helmet": "#433D37",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#3D3935",
+          "pants": "#3D3935",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#34312E",
+          "sock_upper": "#010101",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 122,
+        "colors": {
+          "helmet": "#FFFFFF",
+          "helmet_detail": "#C8102E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FF8200",
+          "sleeve_stripe": "#FFFFFF",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#FF8200",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#E67500",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 123,
+        "colors": {
+          "helmet": "#433D37",
+          "helmet_detail": "#A6192E",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#A6192E",
+          "sleeve_stripe": "#3D3935",
+          "pants": "#3D3935",
+          "pants_stripe": "#A6192E",
+          "pants_shade": "#34312E",
+          "sock_upper": "#010101",
+          "sock_lower": "#E6E6E6",
+          "cleats": "#000000"
+        }
+      }
+    },
+    "Washington": {
+      "home": {
+        "row": 124,
+        "colors": {
+          "helmet": "#651C32",
+          "helmet_detail": "#FFB81C",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#651C32",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#FFFFFF",
+          "pants_stripe": "#FFFFFF",
+          "pants_shade": "#D9D9D9",
+          "sock_upper": "#651C32",
+          "sock_lower": "#651C32",
+          "cleats": "#000000"
+        }
+      },
+      "away": {
+        "row": 125,
+        "colors": {
+          "helmet": "#651C32",
+          "helmet_detail": "#FFB81C",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#FFFFFF",
+          "sleeve_stripe": "#651C32",
+          "pants": "#651C32",
+          "pants_stripe": "#651C32",
+          "pants_shade": "#56182B",
+          "sock_upper": "#7F364C",
+          "sock_lower": "#7F364C",
+          "cleats": "#000000"
+        }
+      },
+      "alt": {
+        "row": 126,
+        "colors": {
+          "helmet": "#651C32",
+          "helmet_detail": "#FFB81C",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#651C32",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#651C32",
+          "pants_stripe": "#651C32",
+          "pants_shade": "#56182B",
+          "sock_upper": "#7F364C",
+          "sock_lower": "#7F364C",
+          "cleats": "#000000"
+        }
+      },
+      "rush": {
+        "row": 127,
+        "colors": {
+          "helmet": "#18171A",
+          "helmet_detail": "#FFB81C",
+          "skin": "#B28A5E",
+          "facemask": "#9E9E9E",
+          "jersey": "#010101",
+          "sleeve_stripe": "#FFB81C",
+          "pants": "#010101",
+          "pants_stripe": "#343434",
+          "pants_shade": "#010101",
+          "sock_upper": "#1A1A1A",
+          "sock_lower": "#1A1A1A",
+          "cleats": "#000000"
+        }
+      }
+    }
+  },
+  "pixel_overrides": [
+    {
+      "team": "New Orleans",
+      "variant": "home",
+      "part": "skin",
+      "x": 2,
+      "y": 6,
+      "color": "#D3BC8D"
+    },
+    {
+      "team": "New Orleans",
+      "variant": "home",
+      "part": "skin",
+      "x": 3,
+      "y": 6,
+      "color": "#D3BC8D"
+    },
+    {
+      "team": "New Orleans",
+      "variant": "away",
+      "part": "skin",
+      "x": 2,
+      "y": 6,
+      "color": "#D3BC8D"
+    },
+    {
+      "team": "New Orleans",
+      "variant": "away",
+      "part": "skin",
+      "x": 3,
+      "y": 6,
+      "color": "#D3BC8D"
+    }
+  ]
+}

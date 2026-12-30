@@ -5,21 +5,25 @@
 #include "Player.h"
 #include "SFML/Graphics/RenderTarget.hpp"
 
-Player::Player() : attributes() {
-    visual.body.setSize({X_SIZE, Y_SIZE});
-    visual.body.setFillColor(sf::Color::Blue);
+Player::Player(TextureAtlas& atlas) : body(atlas, "spritesheets/player.png", [this] {
+    return getAnimation();
+}), attributes() {
+    sf::RectangleShape shape({X_SIZE, Y_SIZE});
+    shape.setOrigin(shape.getGeometricCenter());
+    shape.setScale({-1.f, 1.f});
+    body.visual.setupSheet(std::make_unique<sf::RectangleShape>(shape));
 }
 
-void Player::setPosition(const sf::Vector2f position) {
-    visual.body.setPosition(position);
+void Player::setPosition(const sf::Vector2f position) const {
+    body.visual.setPosition(position);
 }
 
 sf::Vector2f Player::getPosition() const {
-    return visual.body.getPosition();
+    return body.visual.getPosition();
 }
 
 void Player::render(sf::RenderTarget &target) {
-    target.draw(visual.body);
+    body.visual.render(target);
 }
 
 float Player::getPlayerSpeed() const {
@@ -36,4 +40,8 @@ void Player::tick(const float deltaTime) {
     if (updatePosition.x < 139 || updatePosition.x > 1150 || updatePosition.y > 218 || updatePosition.y < 65) return;
     setPosition(updatePosition);
     // engine.getSettings().view.xView = updatePosition.x;
+}
+
+std::string Player::getAnimation() {
+    return "QB_STAND";
 }

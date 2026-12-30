@@ -27,5 +27,8 @@ void DataManager::handleData(const nlohmann::json& json) const {
 }
 
 nlohmann::json DataManager::getJson(const std::string &id) {
-    return jsonFiles.at("resources/data/" + id + ".json");
+    const auto path = "resources/data/" + id + ".json";
+    const auto it = jsonFiles.find(path);
+    if (it == jsonFiles.end()) throw std::runtime_error("Data Manager: Json not found: " + path);
+    return it->second;
 }

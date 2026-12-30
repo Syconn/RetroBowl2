@@ -7,7 +7,7 @@
 void SpriteSheet::setupSheet(std::unique_ptr<sf::Shape> sprite) {
     shape = std::move(sprite);
     shape->setTexture(&texture);
-    shape->setTextureRect(getFrame(sheet, state));
+    shape->setTextureRect(getFrame());
 }
 
 void SpriteSheet::render(sf::RenderTarget &target) const {
@@ -17,7 +17,7 @@ void SpriteSheet::render(sf::RenderTarget &target) const {
 void SpriteSheet::tick(const float deltaTime) {
     if (type != SpriteType::ANIMATED) return;
 
-    const Animation anim = sheet.animations.at(state);
+    const auto anim = getAnimation();
     sheet.frameTimer += deltaTime;
     while (sheet.frameTimer >= anim.frameTime) {
         sheet.frameTimer -= anim.frameTime;
@@ -25,7 +25,21 @@ void SpriteSheet::tick(const float deltaTime) {
         if (sheet.frame >= anim.frames) sheet.frame = 0;
     }
 
-    shape->setTextureRect(getFrame(sheet, state));
+    shape->setTextureRect(getFrame());
+}
+
+Animation& SpriteSheet::getAnimation() {
+    const auto anim = stateFunc ? stateFunc() : state;
+    const auto it = sheet.animations.find(anim);
+    if (it == sheet.animations.end()) throw std::runtime_error("Sprite Sheet h: Animation not found for state: " + anim);
+    return it->second;
+}
+
+sf::IntRect SpriteSheet::getFrame() {
+    const auto anim = getAnimation();
+    const unsigned short offsetX = anim.vertical ? (anim.size.x + anim.gap) * sheet.selection : sheet.frame * (anim.gap + anim.size.x);
+    const unsigned short offsetY = anim.vertical ? sheet.frame * (anim.gap + anim.size.y) : (anim.size.y + anim.gap) * sheet.selection;
+    return {{anim.start.x + offsetX, anim.start.y + offsetY}, {anim.size.x, anim.size.y}};
 }
 
 void SpriteSheet::setPosition(const sf::Vector2f pos) const {
