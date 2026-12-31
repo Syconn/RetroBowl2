@@ -13,20 +13,20 @@ RenderEngine::RenderEngine(GameEngine& engine): engine(engine), window(sf::Video
     window.setIcon(sf::Image{"resources/assets/icon.png"});
 
     gameView.setSize({VIEW_WIDTH, VIEW_HEIGHT});
-    gameView.setCenter({engine.getConfiguration().xView, Y_VIEW});
+    gameView.setCenter({engine.getConfiguration().xView, engine.getConfiguration().yView});
     window.setView(gameView);
 
     if (!gameTexture.resize(GetWindowSize())) throw std::runtime_error("Failed to create render texture");
 }
 
 void RenderEngine::updateCamera() {
-    sf::Vector2f view = {engine.getConfiguration().xView, Y_VIEW};
+    sf::Vector2f view = {engine.getConfiguration().xView, engine.getConfiguration().yView};
     view.x = std::clamp(view.x, engine.getConfiguration().xViewMin, engine.getConfiguration().xViewMax);
     gameView.setCenter(view);
 }
 
 void RenderEngine::render(const float elapsedTime) {
-    if (gameView.getCenter().x != engine.getConfiguration().xView) updateCamera();
+    if (gameView.getCenter().x != engine.getConfiguration().xView || gameView.getCenter().y != engine.getConfiguration().yView) updateCamera();
     window.clear(sf::Color::Black);
     window.setView(window.getDefaultView());
 

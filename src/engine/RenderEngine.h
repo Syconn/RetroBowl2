@@ -5,7 +5,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 
-inline constexpr float VIEW_WIDTH = 475.f, VIEW_HEIGHT = 230.f, Y_VIEW = 150.f;
+inline constexpr float VIEW_WIDTH = 475.f, VIEW_HEIGHT = 230.f;
 
 inline sf::Vector2u GetWindowSize() {
     const auto desktop = sf::VideoMode::getDesktopMode().size;

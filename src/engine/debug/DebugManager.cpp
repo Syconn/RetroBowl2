@@ -17,6 +17,7 @@ void DebugManager::renderDebugMenu() {
     ImGui::Begin("Debug Options");
 
     ImGui::SliderFloat("Camera X", &engine.getConfiguration().xView, engine.getConfiguration().xViewMin, engine.getConfiguration().xViewMax);
+    ImGui::SliderFloat("Camera Y", &engine.getConfiguration().yView, engine.getConfiguration().yViewMin, engine.getConfiguration().yViewMax);
     ImGui::Checkbox("Show CRT Effect", &engine.getPreferences().crtEffect);
     if (engine.getPreferences().crtEffect) ImGui::InputFloat("CRT Strength", &engine.getPreferences().crtStrength, 0.1f, 0.5f, "%.1f");
     if (EnumDropdown("Debug State", debugState, DEBUG_STATE_NAMES, IM_ARRAYSIZE(DEBUG_STATE_NAMES))) for (const auto & instance : instances) instance->start();
