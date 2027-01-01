@@ -1,0 +1,13 @@
+{
+  "type": "data",
+  "awnings": {
+    "STANDARD": "FANS",
+    "ROOF1": "FANS",
+    "RAINY": "FANS",
+    "TRAINING": "BLUE_AWNING",
+    "CHAMPIONSHIP": "FANS",
+    "ROOF2": "FANS",
+    "SNOWY": "FANS",
+    "QB": "RED_AWNING"
+  }
+}

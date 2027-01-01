@@ -79,7 +79,6 @@ public:
     }
 private:
     ShaderManager& shaders;
-    PlayerUniform uniform;
     PlayerBody body;
     PlayerAttributes attributes{};
 };

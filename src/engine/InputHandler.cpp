@@ -27,6 +27,11 @@ void InputHandler::handleEvents(const sf::Event &event) {
         if (mouseButtonReleased->button == mouse_handler.toggleThrow) mouse_handler.toggleThrowButtonDown = false;
     } else if (const auto *mouseMoved = event.getIf<sf::Event::MouseMoved>()) {
         mouse_handler.mouseCurrent = mouseMoved->position;
+    } else if (const auto* mouseWheel = event.getIf<sf::Event::MouseWheelScrolled>()) {
+        auto& config = engine.getConfiguration();
+
+        config.yView -= mouseWheel->delta * 30.f;
+        config.yView = std::clamp(config.yView, config.yViewMin, config.yViewMax);
     }
 }
 

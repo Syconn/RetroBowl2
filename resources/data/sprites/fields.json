@@ -1,0 +1,49 @@
+{
+  "type": "sprite",
+  "texture": "spritesheets/fields.png",
+  "animations": {
+    "STANDARD": {
+      "size": [1300, 237]
+    },
+    "ROOF1": {
+      "size": [1300, 237],
+      "start": [0, 237]
+    },
+    "RAINY": {
+      "size": [1300, 237],
+      "start": [0, 474]
+    },
+    "TRAINING": {
+      "size": [1300, 237],
+      "start": [0, 711]
+    },
+    "CHAMPIONSHIP": {
+      "size": [1300, 237],
+      "start": [1300, 0]
+    },
+    "ROOF2": {
+      "size": [1300, 237],
+      "start": [1300, 237]
+    },
+    "SNOWY": {
+      "size": [1300, 237],
+      "start": [1300, 474]
+    },
+    "QB": {
+      "size": [1300, 237],
+      "start": [1300, 711]
+    },
+    "FANS": {
+      "size": [1300, 32],
+      "start": [0, 948]
+    },
+    "BLUE_AWNING": {
+      "size": [1300, 33],
+      "start": [0, 981]
+    },
+    "RED_AWNING": {
+      "size": [1300, 33],
+      "start": [0, 1014]
+    }
+  }
+}

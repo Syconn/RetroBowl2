@@ -7,14 +7,14 @@
 #include "../../engine/GameEngine.h"
 #include "SFML/Graphics/RenderTarget.hpp"
 
-Player::Player(ResourceManager& resources) : shaders(resources.getShaders()), uniform(resources.getData()), body(resources.getAtlas(), "spritesheets/player.png", [this] {
+Player::Player(ResourceManager& resources) : shaders(resources.getShaders()), body(resources, "spritesheets/player.png", [this] {
     return getAnimation();
 }) {
     sf::RectangleShape shape({X_SIZE, Y_SIZE});
     shape.setOrigin(shape.getGeometricCenter());
     shape.setScale({-1.f, 1.f});
     body.visual.setupSheet(std::make_unique<sf::RectangleShape>(shape));
-    uniform.randomTeam();
+    body.uniform.randomTeam();
 }
 
 void Player::setPosition(const sf::Vector2f position) const {
@@ -26,7 +26,7 @@ sf::Vector2f Player::getPosition() const {
 }
 
 void Player::render(sf::RenderTarget &target) {
-    body.visual.render(target, shaders.playerMaskShader(uniform));
+    body.visual.render(target, shaders.playerMaskShader(body.uniform));
 }
 
 void Player::tick(const float deltaTime) {
@@ -75,5 +75,5 @@ std::string Player::getAnimation() {
 }
 
 void Player::randomUniform() {
-    uniform.randomTeam();
+    body.uniform.randomTeam();
 }

@@ -50,6 +50,40 @@ sf::RenderStates ShaderManager::playerMaskShader(const PlayerUniform& uniform) {
     return states;
 }
 
+sf::RenderStates ShaderManager::fieldMaskShader(const PlayerUniform& left, const PlayerUniform& right) {
+    const auto [teams] = manager.getData().getJson("uniforms").get<UniformConfig>();
+
+    sf::Shader& shader = getShader("player_mask");
+    const auto setColors = [&](const PlayerUniform& uniform, const std::string& prefix) {
+        const auto it = teams.find(uniform.team);
+        if (it == teams.end()) throw std::runtime_error("Team not found: " + uniform.team);
+        const auto& [colors] = it->second.get(uniform.type);
+
+        shader.setUniform(prefix + "helmet", hexToVec4(colors.helmet));
+        shader.setUniform(prefix + "helmet_detail", hexToVec4(colors.helmet_detail));
+        shader.setUniform(prefix + "skin", hexToVec4(colors.skin));
+        shader.setUniform(prefix + "facemask", hexToVec4(colors.facemask));
+        shader.setUniform(prefix + "jersey", hexToVec4(colors.jersey));
+        shader.setUniform(prefix + "sleeve_stripe", hexToVec4(colors.sleeve_stripe));
+        shader.setUniform(prefix + "pants", hexToVec4(colors.pants));
+        shader.setUniform(prefix + "pants_stripe", hexToVec4(colors.pants_stripe));
+        shader.setUniform(prefix + "pants_shade", hexToVec4(colors.pants_shade));
+        shader.setUniform(prefix + "sock_upper", hexToVec4(colors.sock_upper));
+        shader.setUniform(prefix + "sock_lower", hexToVec4(colors.sock_lower));
+        shader.setUniform(prefix + "cleats", hexToVec4(colors.cleats));
+    };
+
+    setColors(left, "left_");
+    setColors(right, "right_");
+
+    shader.setUniform("splitX", 0.5f);
+
+    sf::RenderStates states;
+    states.shader = &shader;
+
+    return states;
+}
+
 sf::Shader &ShaderManager::getShader(const std::string &id) {
     const auto path = "resources/shaders/" + id + ".frag";
     const auto it = shaders.find(path);

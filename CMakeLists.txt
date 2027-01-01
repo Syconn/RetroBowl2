@@ -94,6 +94,7 @@ add_executable(main
         src/gameplay/entities/FootballTrail.h
         src/util/PlayerBody.h
         src/util/PlayerUniform.h
+        src/util/Background.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

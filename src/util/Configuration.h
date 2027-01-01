@@ -17,8 +17,8 @@ struct Preferences {
 
 struct Configuration {
     float yView = 150.f;
-    float yViewMax = 155.f;
-    float yViewMin = 98.f;
+    float yViewMax = 154.f;
+    float yViewMin = 106.f;
     float xView = 650.f;
     float xViewMax = 1025.f;
     float xViewMin = 265.f;

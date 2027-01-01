@@ -26,7 +26,7 @@ struct PlayerUniform {
     explicit PlayerUniform(DataManager& manager): manager(manager) {}
 
     void randomTeam() {
-        static std::mt19937 rng(std::random_device{}());
+        std::mt19937 rng(std::random_device{}());
 
         const auto& teams = manager.getJson("teams").get<Teams>().teams;
         const auto& types = manager.getJson("uniform_types").get<UniformType>().uniform_type;

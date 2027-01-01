@@ -3,6 +3,8 @@
 //
 
 #pragma once
+#include "../util/Background.h"
+
 #include <SFML/Graphics.hpp>
 
 inline constexpr float VIEW_WIDTH = 475.f, VIEW_HEIGHT = 230.f;
@@ -27,6 +29,7 @@ class RenderEngine {
     explicit RenderEngine(GameEngine&);
     void updateCamera();
     void render(float);
+    void randomField();
     sf::Vector2f mapPixelToWorld(sf::Vector2i pixel) const;
     sf::RenderWindow& getWindow();
 
@@ -34,6 +37,6 @@ class RenderEngine {
     GameEngine& engine;
     sf::RenderWindow window;
     sf::View gameView;
-    sf::Sprite background;
+    Background background;
     sf::RenderTexture gameTexture;
 };

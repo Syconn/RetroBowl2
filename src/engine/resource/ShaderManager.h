@@ -84,6 +84,7 @@ public:
     sf::Shader& getShader(const std::string& id);
     sf::RenderStates crtShader(sf::Glsl::Vec2, float, float);
     sf::RenderStates playerMaskShader(const PlayerUniform& uniform);
+    sf::RenderStates fieldMaskShader(const PlayerUniform&, const PlayerUniform&);
 
 private:
     ResourceManager &manager;
